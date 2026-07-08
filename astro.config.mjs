@@ -7,5 +7,5 @@ export default defineConfig({
   integrations: [tailwind(), sitemap()],
   output: 'server',
   adapter: vercel(),
-  site: 'https://amitupadhyay.com',
+  site: 'https://www.amitupadhyay.com',
 });

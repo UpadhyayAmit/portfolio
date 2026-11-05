@@ -5,16 +5,16 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 
 const title = 'AI Projects by Amit Upadhyay | Azure OpenAI & .NET';
-const description = 'Projects by Amit Upadhyay: TowerAssist (Flutter + Firebase), AI Study Planner (React Native + Groq), LegalAI (Flutter + Google Gemini), and the Panchatantra Algorithm Series.';
+const description = 'Selected projects by Amit Upadhyay: AI Wisdom, BazaarPulse, PyAnimate, How Things Work and SutraFlow — production-grade AI, fintech and EdTech platforms.';
 
 const projects = [
   {
     title: 'AI Wisdom',
     tagline: 'Technical writing platform for AI Architecture and Engineering.',
     image: '/aiwisdom.png',
-    stack: ['Astro', 'Tailwind CSS', 'MDX', 'Vercel'],
+    stack: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
     description:
-      'A high-performance static site dedicated to essays, guides, and case studies on building real-world AI systems. Designed for readability with an emphasis on production lessons rather than theory. Uses Astro for near-instant page loads.',
+      'A learning platform dedicated to essays, guides, and case studies on building real-world AI systems. Designed for readability with an emphasis on production lessons rather than theory, with fast page loads and a clean reading experience.',
     lesson: 'Content platforms must prioritize typography, reading experience, and zero-JS overhead.',
     category: 'Blog Platform',
     metrics: [
@@ -117,9 +117,17 @@ const projects = [
     <div class="max-w-container mx-auto px-6 space-y-8">
       {projects.map((project, i) => (
         <article class={`glow-card rounded-2xl overflow-hidden reveal reveal-delay-${(i % 4) + 1}`}>
-          <!-- Image -->
-          <a href={project.live || project.github} target="_blank" rel="noopener noreferrer" class="block w-full h-48 md:h-80 overflow-hidden bg-background/50 border-b border-border/50 relative z-20 cursor-pointer">
-            <img src={project.image} alt={project.title} class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" />
+          <!-- Image in browser frame -->
+          <a href={project.live || project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} class="block w-full overflow-hidden project-visual border-b border-border/50 relative z-20 cursor-pointer p-5 md:p-10">
+            <div class="browser-frame relative max-w-4xl mx-auto">
+              <div class="browser-bar">
+                <span class="browser-dot bg-[#ff5f57]"></span>
+                <span class="browser-dot bg-[#febc2e]"></span>
+                <span class="browser-dot bg-[#28c840]"></span>
+                <span class="browser-url">{(project.live || project.github).replace('https://', '')}</span>
+              </div>
+              <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" class="w-full h-auto block object-top" />
+            </div>
           </a>
 
           <!-- Header bar -->
@@ -128,6 +136,7 @@ const projects = [
               {project.category}
             </span>
             <div class="flex items-center gap-4">
+              <span class="index-number text-4xl hidden sm:block">{String(i + 1).padStart(2, '0')}</span>
               {project.metrics.map((m) => (
                 <div class="text-right">
                   <p class="text-xs text-muted">{m.label}</p>
@@ -152,6 +161,19 @@ const projects = [
             <p class="mt-6 text-body text-muted leading-relaxed max-w-2xl">
               {project.description}
             </p>
+
+            <div class="mt-6 flex flex-wrap gap-3 relative z-20">
+              {project.live && (
+                <a href={project.live} target="_blank" rel="noopener noreferrer" class="link-btn">Live site
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                </a>
+              )}
+              {project.github && (
+                <a href={project.github} target="_blank" rel="noopener noreferrer" class="link-btn">Source on GitHub
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                </a>
+              )}
+            </div>
 
             <!-- Stack & Lesson -->
             <div class="mt-8 pt-6 border-t border-border/50 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -183,4 +205,12 @@ const projects = [
     { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
   );
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  document.querySelectorAll<HTMLElement>('.glow-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
 </script>

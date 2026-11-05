@@ -8,6 +8,32 @@ import Button from '../components/Button.astro';
 const title = 'AI Engineering Writing | Amit Upadhyay | aiwisdom.dev';
 const description = 'Technical essays and guides on Azure AI, RAG, .NET, and production AI system design.';
 
+// Edge-cache the rendered page for an hour so the RSS fetch isn't paid on every visit.
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+
+type Article = { title: string; link: string; date: string; summary: string };
+let articles: Article[] = [];
+try {
+  const res = await fetch('https://www.aiwisdom.dev/rss.xml', { signal: AbortSignal.timeout(4000) });
+  if (res.ok) {
+    const xml = await res.text();
+    const clean = (v: string) =>
+      v.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+    const pick = (block: string, tag: string) => clean(block.match(new RegExp('<' + tag + '[^>]*>([\\s\\S]*?)</' + tag + '>'))?.[1] ?? '');
+    articles = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
+      .slice(0, 6)
+      .map((m) => ({
+        title: pick(m[1], 'title'),
+        link: pick(m[1], 'link'),
+        date: new Date(pick(m[1], 'pubDate')).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+        summary: pick(m[1], 'description'),
+      }))
+      .filter((a) => a.title && a.link);
+  }
+} catch {
+  articles = [];
+}
+
 const topics = [
   {
     title: 'Azure OpenAI in Production',
@@ -68,6 +94,28 @@ const topics = [
     </div>
   </section>
 
+  <!-- Latest articles (pulled from the aiwisdom.dev RSS feed, edge-cached) -->
+  {articles.length > 0 && (
+    <section class="pb-16 md:pb-24">
+      <div class="max-w-container mx-auto px-6">
+        <div class="flex items-end justify-between mb-8 reveal">
+          <h2 class="text-h3 text-primary">Latest Articles</h2>
+          <a href="https://www.aiwisdom.dev/archive" target="_blank" rel="noopener noreferrer" class="text-sm text-secondary hover:text-accent transition-colors">All articles →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {articles.map((a, i) => (
+            <a href={a.link} target="_blank" rel="noopener noreferrer" class={`glow-card rounded-xl p-6 block reveal reveal-delay-${(i % 4) + 1}`}>
+              <p class="text-xs text-accent font-medium uppercase tracking-widest">{a.date}</p>
+              <h3 class="mt-3 text-lg font-semibold text-primary leading-snug">{a.title}</h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">{a.summary}</p>
+              <span class="mt-4 inline-flex items-center gap-1 text-sm text-secondary">Read article →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- Topics Grid -->
   <section class="pb-16 md:pb-24">
     <div class="max-w-container mx-auto px-6">
@@ -118,4 +166,12 @@ const topics = [
     { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
   );
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  document.querySelectorAll<HTMLElement>('.glow-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
 </script>

@@ -8,28 +8,22 @@ Personal portfolio for **Amit Upadhyay** — AI Systems Architect designing prod
 
 ## What's inside
 
-### Hero
+| Page | Purpose |
+| --- | --- |
+| `/` | Positioning ("I architect systems and build them"), flagship system map of aiwisdom.dev, shipped systems with problem / trade-off, engineering principles tied to real decisions |
+| `/projects` | Case studies: problem, constraints, design, trade-off, lesson for each product |
+| `/about` | Background, specialisations, career |
+| `/writing` | Latest aiwisdom.dev articles (RSS, SSR + edge-cached) |
+| `/contact` | Enquiry form backed by `/api/contact` (Zoho SMTP) |
 
-- 14 years of cloud and solution architecture experience
-- Positioned as an AI Systems Architect open to AI Architecture Advisory
-- Links to projects and the AI writing platform [aiwisdom.dev](https://aiwisdom.dev)
+Content lives in `src/data/`:
 
-### Core Capabilities
+- `projects.ts` — case-study content used by `/` and `/projects`
+- `aiwisdom.ts` — aiwisdom.dev subsystems and headline figures (rounded down, e.g. `45+`, so they stay true)
 
-| #   | Area                   | Focus                                                             |
-| --- | ---------------------- | ----------------------------------------------------------------- |
-| 01  | AI Systems Engineering | Azure OpenAI, RAG pipelines, vector stores — built for production |
-| 02  | Cloud Architecture     | Microservices, serverless, DevOps pipelines on Azure              |
-| 03  | .NET Engineering       | High-performance C# / ASP.NET Core backends                       |
+Rendering: all pages except `/writing`, `/rss.xml` and `/api/contact` are prerendered at build time.
 
-### Featured Projects
-
-- **TowerAssist** — AI-powered assistant for building operational workflows using domain-specific knowledge retrieval
-- **AI Study Planner** — Syllabus-to-study-plan conversion using constrained AI outputs and JSON schema validation
-
-### Tech Stack (Skills Marquee)
-
-Azure · .NET · OpenAI · Docker · React · GitHub · AWS · Kubernetes · TypeScript · C# · Angular · Azure DevOps · SQL
+Environment variables: `PUBLIC_CLARITY_ID` (optional; Clarity is skipped when unset), `ZOHO_SMTP_*`, `CONTACT_*`, `BLOCKED_EMAIL_DOMAINS`, `BLOCKED_EMAILS`.
 
 ---
 

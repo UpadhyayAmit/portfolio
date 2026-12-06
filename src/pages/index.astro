@@ -4,9 +4,13 @@ import Layout from '../components/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Button from '../components/Button.astro';
+import SystemMap from '../components/SystemMap.astro';
+import { projects } from '../data/projects';
 
-const title = 'AI Engineer in Dubai | Azure AI Architect | .NET AI Developer';
-const description = 'Amit Upadhyay designs production-grade AI systems using Azure OpenAI, .NET, and cloud-native architectures. Based in Dubai.';
+export const prerender = true;
+
+const title = 'Amit Upadhyay | AI Systems Architect in Dubai | Azure & .NET';
+const description = 'Amit Upadhyay is a systems architect in Dubai who designs and builds production AI and distributed systems on Azure and .NET, including aiwisdom.dev, an AI certification and knowledge platform.';
 
 const capabilities = [
   {
@@ -29,44 +33,41 @@ const capabilities = [
   },
 ];
 
-const recentWork = [
-  {
-    name: 'AI Wisdom',
-    category: 'Blog Platform',
-    stack: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
-    description: 'A learning platform dedicated to essays, guides, and case studies on building real-world AI systems. Designed for readability with an emphasis on production lessons.',
-    metric: '100 Lighthouse',
-    image: '/aiwisdom.png',
-    github: 'https://github.com/UpadhyayAmit/aiwisdom.dev',
-    live: 'https://aiwisdom.dev',
-  },
-  {
-    name: 'BazaarPulse',
-    category: 'Fintech Platform',
-    stack: ['Next.js', 'Supabase', 'Redis', 'TypeScript'],
-    description: 'Indian market intelligence platform with real-time NSE data, stock screener, and analytics. Built with a robust browser-like NSE client, auto-refreshing cookies, and Upstash Redis caching.',
-    metric: 'Real-Time Data',
-    image: '/bazaarpulse.png',
-    github: 'https://github.com/UpadhyayAmit/bazaarpulse',
-    live: 'https://bazaarpulse.app',
-  },  
-  {
-    name: 'PyAnimate',
-    category: 'EdTech Tool',
-    stack: ['Next.js', 'Pyodide', 'Monaco', 'Framer Motion'],
-    description: 'Browser-based Python learning playground. Master algorithms through interactive execution visualization. Watch your code run line-by-line with interactive Big O complexity charts.',
-    metric: 'WASM Runtime',
-    image: '/pyanimate.png',
-    github: 'https://github.com/UpadhyayAmit/PyAnimate',
-    live: 'https://pyanimate.com',
-  },
-];
+const featured = ['aiwisdom', 'bazaarpulse', 'pyanimate'];
+const recentWork = featured.map((slug) => projects.find((p) => p.slug === slug)!);
 
 const stats = [
   { value: '14+', label: 'Years engineering' },
-  { value: '5', label: 'Products shipped' },
-  { value: 'Azure', label: 'Cloud of choice' },
+  { value: '5', label: 'Live products' },
+  { value: '2,600+', label: 'Exam questions shipped' },
   { value: 'Dubai', label: 'Based in UAE' },
+];
+
+const principles = [
+  {
+    title: 'Start from constraints, not tools',
+    body: 'Write down what must never happen and what it may cost before picking a stack. The architecture falls out of the constraints.',
+    evidence: 'PyAnimate: untrusted code must never reach a server, so Python runs in the browser via WebAssembly.',
+    href: '/projects#pyanimate',
+  },
+  {
+    title: 'Isolate what you do not control',
+    body: 'Third-party APIs, models and networks fail. Put them behind one boundary, cache aggressively, and degrade on purpose.',
+    evidence: 'BazaarPulse: the NSE client and its cookie refresh live behind one module with a Redis cache in front.',
+    href: '/projects#bazaarpulse',
+  },
+  {
+    title: 'Design for machines as well as people',
+    body: 'AI agents are now users. Expose content and capabilities through stable, typed interfaces, not just HTML.',
+    evidence: 'aiwisdom.dev: public MCP server, OpenAPI spec, llms.txt and a Markdown copy of every article.',
+    href: '/projects#aiwisdom',
+  },
+  {
+    title: 'Make correctness testable',
+    body: 'If you cannot test it, you cannot change it safely. That includes prompts, generated content and maths.',
+    evidence: 'SutraFlow: every generated problem is validated by tests. aiwisdom.dev ships a Prompt Lab for prompt regression.',
+    href: '/projects#sutraflow',
+  },
 ];
 
 const ecosystem = [
@@ -178,42 +179,27 @@ const iconSkills = [
 
       <!-- Heading -->
       <h1 class="text-h1-mobile md:text-h1 text-primary font-heading tracking-tighter animate-fade-in-up max-w-4xl" style="animation-delay: 0.35s;">
-        Designing Production-Grade<br class="hidden lg:block" />
-        <span class="gradient-text-animated">AI Systems</span> <span class="text-secondary/70">with Azure & .NET</span>
+        I architect systems<br class="hidden lg:block" />
+        <span class="gradient-text-animated">and build them.</span>
       </h1>
 
       <!-- Bio -->
       <p class="mt-6 text-body-lg text-secondary max-w-xl leading-relaxed animate-fade-in-up" style="animation-delay: 0.45s;">
-        AI Systems Architect building production-grade AI systems on Azure and .NET — backed by 14 years of engineering experience. Not demos. Production systems that run at scale — and the lessons documented openly at aiwisdom.dev.
+        AI Systems Architect with 14+ years on Azure and .NET. I take a problem from constraints to running software: data flow, failure modes, cost, and the code itself. Below is the evidence, starting with <a href="#flagship" class="text-primary underline decoration-accent/50 underline-offset-4 hover:text-accent">aiwisdom.dev</a>.
       </p>
 
       <!-- CTAs -->
       <div class="mt-10 flex flex-wrap items-center justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.55s;">
         <Button href="/projects" variant="primary" size="lg">
-          View Projects
+          See the case studies
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
         </Button>
         <Button href="https://aiwisdom.dev" variant="secondary" size="lg" external>
-          Read AI Articles
+          Visit aiwisdom.dev
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
         </Button>
       </div>
 
-      <!-- Floating tech icon bubbles -->
-      <div class="mt-12 flex flex-wrap items-center justify-center gap-3 animate-fade-in-up" style="animation-delay: 0.65s;">
-        {[
-          { label: 'Azure', svg: `<svg viewBox="0 0 128 128" fill="currentColor" class="w-7 h-7 text-blue-400"><path d="M43.983 4.653a5.911 5.911 0 015.6 4.022l35.91 106.396a5.911 5.911 0 01-5.603 7.802h41.38a5.917 5.917 0 004.8-2.465 5.909 5.909 0 00.798-5.34L90.961 8.672a5.91 5.91 0 00-5.602-4.022zm-1.336.478a5.92 5.92 0 00-5.61 4.029L1.132 115.55a5.91 5.91 0 005.6 7.8h28.893c1.239 0 2.446-.41 3.452-1.113a5.923 5.923 0 002.157-2.916l7.019-20.71-13.411-12.857c-.246-.273-1.353-2.274-.369-4.002 1.108-1.659 2.955-1.659 2.955-1.659h17.285l9.074-26.145L48.274 8.321c-.042-.205-.914-1.365-2.281-2.28-1.37-.915-3.345-.909-3.345-.909zm-4.88 75.74a2.724 2.724 0 00-1.86 4.718l37.83 35.31c1.101 1.03 2.502 1.631 4.007 1.631 0 0 1.282.068 2.055-.033 1.817-.273 3.525-1.768 4.09-2.39 1.457-1.939.794-4.95.794-4.95l-11.45-34.28z"/></svg>` },
-          { label: '.NET', svg: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 text-purple-400"><path d="M24 8.77h-2.468v7.565h-1.425V8.77h-2.462V7.53H24zm-6.852 7.565h-4.821V7.53h4.63v1.24h-3.205v2.494h2.953v1.234h-2.953v2.604h3.396zm-6.708 0H8.882L4.78 9.863a2.896 2.896 0 0 1-.258-.51h-.036c.032.189.048.592.048 1.21v5.772H3.157V7.53h1.659l3.965 6.32c.167.261.275.442.323.54h.024c-.04-.233-.06-.629-.06-1.185V7.529h1.372zm-8.703-.693a.868.829 0 0 1-.869.829.868.829 0 0 1-.868-.83.868.829 0 0 1 .868-.828.868.829 0 0 1 .869.829Z"/></svg>` },
-          { label: 'OpenAI', svg: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 text-emerald-400"><path d="M22.282 9.821a5.985 5.985 0 00-.516-4.91 6.046 6.046 0 00-6.51-2.9A6.065 6.065 0 0014.039.66a6.07 6.07 0 00-5.991 2.1 5.985 5.985 0 00-3.998 2.9 6.046 6.046 0 00.743 7.097 5.98 5.98 0 00.51 4.911 6.051 6.051 0 006.516 2.9A5.985 5.985 0 0013.538 23a6.07 6.07 0 005.998-2.1 5.98 5.98 0 004-2.902 6.046 6.046 0 00-.754-7.177zM13.56 21.9a4.477 4.477 0 01-2.857-1.034l.14-.081 4.74-2.738a.78.78 0 00.393-.677v-6.69l2.002 1.156a.072.072 0 01.038.052v5.543a4.504 4.504 0 01-4.456 4.469zm-9.63-4.116a4.473 4.473 0 01-.535-3.003l.142.085 4.74 2.738a.777.777 0 00.785 0l5.79-3.343v2.31a.07.07 0 01-.027.057L9.916 19.05a4.5 4.5 0 01-5.986-1.265zm-1.258-9.62a4.477 4.477 0 012.325-1.97V11.6a.766.766 0 00.388.676l5.77 3.33-2 1.155a.077.077 0 01-.073 0L5.115 13.32a4.5 4.5 0 01-.443-5.155zm16.44 3.863l-5.79-3.345L15.32 7.53a.078.078 0 01.073 0l4.868 2.81a4.504 4.504 0 01-.688 8.122v-5.49a.773.773 0 00-.391-.67zm1.97-3.025l-.14-.085-4.738-2.738a.782.782 0 00-.786 0l-5.79 3.343v-2.31a.073.073 0 01.027-.057l4.908-2.832a4.5 4.5 0 016.519 4.679zm-12.54 4.094L6.54 11.58a.073.073 0 01-.038-.053V5.99a4.5 4.5 0 017.375-3.453l-.14.081-4.741 2.738a.778.778 0 00-.392.676zm1.086-2.35l2.576-1.485 2.577 1.485v2.965l-2.577 1.485-2.576-1.485z"/></svg>` },
-          { label: 'Docker', svg: `<svg viewBox="0 0 128 128" fill="currentColor" class="w-7 h-7 text-sky-400"><path d="M124.8 52.1c-4.3-2.5-10-2.8-14.8-1.4-.6-5.2-4-9.7-8-12.9l-1.6-1.3-1.4 1.6c-2.7 3.1-3.5 8.3-3.1 12.3.3 2.9 1.2 5.9 3 8.3-1.4.8-2.9 1.9-4.3 2.4-2.8 1-5.9 2-8.9 2H79V49H66V24H51v12H26v13H13v14H1.8l-.2 1.5c-.5 6.4.3 12.6 3 18.5l1.1 2.2.1.2c7.9 13.4 21.7 19 36.8 19 29.2 0 53.3-13.1 64.3-40.6 7.4.4 15-1.8 18.6-8.9l.9-1.8-1.6-1zM28 39h10v11H28V39zm13.1 44.2c0 1.7-1.4 3.1-3.1 3.1-1.7 0-3.1-1.4-3.1-3.1 0-1.7 1.4-3.1 3.1-3.1 1.7.1 3.1 1.4 3.1 3.1zM28 52h10v11H28V52zm-13 0h11v11H15V52zm27.7 50.2c-15.8-.1-24.3-5.4-31.3-12.4 2.1.1 4.1.2 5.9.2 1.6 0 3.2 0 4.7-.1 3.9-.2 7.3-.7 10.1-1.5 2.3 5.3 6.5 10.2 14 13.8h-3.4zM51 63H40V52h11v11zm0-13H40V39h11v11zm13 13H53V52h11v11zm0-13H53V39h11v11zm0-13H53V26h11v11zm13 26H66V52h11v11zM38.8 81.2c-.2-.1-.5-.2-.8-.2-1.2 0-2.2 1-2.2 2.2 0 1.2 1 2.2 2.2 2.2s2.2-1 2.2-2.2c0-.3-.1-.6-.2-.8-.2.3-.4.5-.8.5-.5 0-.9-.4-.9-.9.1-.4.3-.7.5-.8z"/></svg>` },
-          { label: 'React', svg: `<svg viewBox="0 0 128 128" fill="currentColor" class="w-7 h-7 text-cyan-400"><circle cx="64" cy="64" r="11.4"/><path d="M107.3 45.2c-2.2-.8-4.5-1.6-6.9-2.3.6-2.4 1.1-4.8 1.5-7.1 2.1-13.2-.2-22.5-6.6-26.1-1.9-1.1-4-1.6-6.4-1.6-7 0-15.9 5.2-24.9 13.9-9-8.7-17.9-13.9-24.9-13.9-2.4 0-4.5.5-6.4 1.6-6.4 3.7-8.7 13-6.6 26.1.4 2.3.9 4.7 1.5 7.1-2.4.7-4.7 1.4-6.9 2.3C8.2 50 1.4 56.6 1.4 64s6.9 14 19.3 18.8c2.2.8 4.5 1.6 6.9 2.3-.6 2.4-1.1 4.8-1.5 7.1-2.1 13.2.2 22.5 6.6 26.1 1.9 1.1 4 1.6 6.4 1.6 7.1 0 16-5.2 24.9-13.9 9 8.7 17.9 13.9 24.9 13.9 2.4 0 4.5-.5 6.4-1.6 6.4-3.7 8.7-13 6.6-26.1-.4-2.3-.9-4.7-1.5-7.1 2.4-.7 4.7-1.4 6.9-2.3 12.5-4.8 19.3-11.4 19.3-18.8s-6.8-14-19.3-18.8zM92.5 14.7c4.1 2.4 5.5 9.8 3.8 20.3-.3 2.1-.8 4.3-1.4 6.6-5.2-1.2-10.7-2-16.5-2.5-3.4-4.8-6.9-9.1-10.4-13 7.4-7.3 14.9-12.3 21-12.3 1.3 0 2.5.3 3.5.9zM81.3 74c-1.8 3.2-3.9 6.4-6.1 9.6-3.7.3-7.4.4-11.2.4-3.9 0-7.6-.1-11.2-.4-2.2-3.2-4.2-6.4-6-9.6-1.9-3.3-3.7-6.7-5.3-10 1.6-3.3 3.4-6.7 5.3-10 1.8-3.2 3.9-6.4 6.1-9.6 3.7-.3 7.4-.4 11.2-.4 3.9 0 7.6.1 11.2.4 2.2 3.2 4.2 6.4 6 9.6 1.9 3.3 3.7 6.7 5.3 10-1.7 3.3-3.4 6.6-5.3 10zm8.3-3.3c1.5 3.5 2.7 6.9 3.8 10.3-3.4.8-7 1.4-10.8 1.9 1.2-1.9 2.5-3.9 3.6-6 1.2-2.1 2.3-4.2 3.4-6.2zM64 97.8c-2.4-2.6-4.7-5.4-6.9-8.3 2.3.1 4.6.2 6.9.2 2.3 0 4.6-.1 6.9-.2-2.2 2.9-4.5 5.7-6.9 8.3zm-18.6-15c-3.8-.5-7.4-1.1-10.8-1.9 1.1-3.3 2.3-6.8 3.8-10.3 1.1 2 2.2 4.1 3.4 6.1 1.2 2.2 2.4 4.1 3.6 6.1zm-7-25.5c-1.5-3.5-2.7-6.9-3.8-10.3 3.4-.8 7-1.4 10.8-1.9-1.2 1.9-2.5 3.9-3.6 6-1.2 2.1-2.3 4.2-3.4 6.2zM64 30.2c2.4 2.6 4.7 5.4 6.9 8.3-2.3-.1-4.6-.2-6.9-.2-2.3 0-4.6.1-6.9.2 2.2-2.9 4.5-5.7 6.9-8.3zm22.2 21l-3.6-6c3.8.5 7.4 1.1 10.8 1.9-1.1 3.3-2.3 6.8-3.8 10.3-1.1-2.1-2.2-4.2-3.4-6.2zM31.7 35c-1.7-10.5-.3-17.9 3.8-20.3 1-.6 2.2-.9 3.5-.9 6 0 13.5 4.9 21 12.3-3.5 3.8-7 8.2-10.4 13-5.8.5-11.3 1.4-16.5 2.5-.6-2.3-1-4.5-1.4-6.6zM7 64c0-4.7 5.7-9.7 15.7-13.4 2-.8 4.2-1.5 6.4-2.1 1.6 5 3.6 10.3 6 15.6-2.4 5.3-4.5 10.5-6 15.5C15.3 75.6 7 69.6 7 64zm28.5 49.3c-4.1-2.4-5.5-9.8-3.8-20.3.3-2.1.8-4.3 1.4-6.6 5.2 1.2 10.7 2 16.5 2.5 3.4 4.8 6.9 9.1 10.4 13-7.4 7.3-14.9 12.3-21 12.3-1.3 0-2.5-.3-3.5-.9zM96.3 93c1.7 10.5.3 17.9-3.8 20.3-1 .6-2.2.9-3.5.9-6 0-13.5-4.9-21-12.3 3.5-3.8 7-8.2 10.4-13 5.8-.5 11.3-1.4 16.5-2.5.6 2.3 1 4.5 1.4 6.6zm9-15.6c-2 .8-4.2 1.5-6.4 2.1-1.6-5-3.6-10.3-6-15.6 2.4-5.3 4.5-10.5 6-15.5 13.8 4 22.1 10 22.1 15.6 0 4.7-5.8 9.7-15.7 13.4z"/></svg>` },
-          { label: 'GitHub', svg: `<svg viewBox="0 0 128 128" fill="currentColor" class="w-7 h-7 text-zinc-300"><path fill-rule="evenodd" clip-rule="evenodd" d="M64 5.103c-33.347 0-60.388 27.035-60.388 60.388 0 26.682 17.303 49.317 41.297 57.303 3.017.56 4.125-1.31 4.125-2.905 0-1.44-.056-6.197-.082-11.243-16.8 3.653-20.345-7.125-20.345-7.125-2.747-6.98-6.705-8.836-6.705-8.836-5.48-3.748.413-3.67.413-3.67 6.063.425 9.257 6.223 9.257 6.223 5.386 9.23 14.127 6.562 17.573 5.02.542-3.903 2.107-6.568 3.834-8.076-13.413-1.525-27.514-6.704-27.514-29.843 0-6.593 2.36-11.98 6.223-16.21-.628-1.52-2.695-7.662.584-15.98 0 0 5.07-1.623 16.61 6.19C53.7 35 58.867 34.327 64 34.304c5.13.023 10.3.694 15.127 2.033 11.526-7.813 16.59-6.19 16.59-6.19 3.287 8.317 1.22 14.46.593 15.98 3.872 4.23 6.215 9.617 6.215 16.21 0 23.194-14.127 28.3-27.574 29.796 2.167 1.874 4.097 5.55 4.097 11.183 0 8.08-.07 14.583-.07 16.572 0 1.607 1.088 3.49 4.148 2.897 23.98-7.994 41.263-30.622 41.263-57.294C124.388 32.14 97.35 5.104 64 5.104z"/><path d="M26.484 91.806c-.133.3-.605.39-1.035.185-.44-.196-.685-.605-.543-.906.13-.31.603-.395 1.04-.188.44.197.69.61.537.91zm2.446 2.729c-.287.267-.85.143-1.232-.28-.396-.42-.47-.983-.177-1.254.298-.266.844-.14 1.24.28.394.426.472.984.17 1.255zM31.312 98.012c-.37.258-.976.017-1.35-.52-.37-.538-.37-1.183.01-1.44.373-.258.97-.025 1.35.507.368.545.368 1.19-.01 1.452zm3.261 3.361c-.33.365-1.036.267-1.552-.23-.527-.487-.674-1.18-.343-1.544.336-.366 1.045-.264 1.564.23.527.486.686 1.18.333 1.543zm4.5 1.951c-.147.473-.825.688-1.51.486-.683-.207-1.13-.76-.99-1.238.14-.477.823-.7 1.512-.485.683.206 1.13.756.988 1.237zm4.943.361c.017.498-.563.91-1.28.92-.723.017-1.308-.387-1.315-.877 0-.503.568-.91 1.29-.924.717-.013 1.306.387 1.306.88zm4.598-.782c.086.485-.413.984-1.126 1.117-.7.13-1.35-.172-1.44-.653-.086-.498.422-.997 1.122-1.126.714-.123 1.354.17 1.444.663zm0 0"/></svg>` },
-        ].map((tool) => (
-          <div class="tech-bubble" title={tool.label}>
-            <Fragment set:html={tool.svg} />
-          </div>
-        ))}
-      </div>
 
     </div>
 
@@ -258,6 +244,34 @@ const iconSkills = [
     </div>
   </section>
 
+
+  <!-- ============================================================ -->
+  <!-- FLAGSHIP SYSTEM — aiwisdom.dev                               -->
+  <!-- ============================================================ -->
+  <section id="flagship" class="py-24 md:py-28 relative scroll-mt-24">
+    <div class="relative max-w-container mx-auto px-6">
+      <div class="reveal grid md:grid-cols-[1fr_1.1fr] gap-8 md:gap-14 items-end mb-12">
+        <div>
+          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Flagship system</p>
+          <h2 class="text-h2 text-primary">Built and run: <span class="gradient-text">aiwisdom.dev</span></h2>
+        </div>
+        <p class="text-body text-muted">
+          Not a blog. A platform with four subsystems: a certification engine, a structured knowledge base, interactive engineering tools,
+          and a machine interface that lets AI agents query it directly over MCP. Designed, built and operated by me.
+        </p>
+      </div>
+      <div class="reveal">
+        <SystemMap />
+      </div>
+      <div class="mt-8 flex flex-wrap gap-4 reveal">
+        <Button href="https://www.aiwisdom.dev/playground/mock-exams" variant="primary" external>Try a mock exam</Button>
+        <Button href="/projects#aiwisdom" variant="secondary">Read the case study</Button>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-container mx-auto"></div>
+
   <!-- ============================================================ -->
   <!-- WHAT I BUILD — Athos editorial rows format                   -->
   <!-- ============================================================ -->
@@ -265,7 +279,7 @@ const iconSkills = [
     <div class="absolute inset-0 bg-dots opacity-30"></div>
     <div class="relative max-w-container mx-auto px-6">
       <div class="reveal">
-        <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Services</p>
+        <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Capabilities</p>
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <h2 class="text-h2 text-primary">What I Build</h2>
           <p class="text-body text-muted max-w-sm md:text-right">
@@ -319,11 +333,11 @@ const iconSkills = [
     <div class="relative max-w-container mx-auto px-6">
       <div class="flex items-end justify-between mb-16 reveal">
         <div>
-          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Portfolio</p>
-          <h2 class="text-h2 text-primary">Recent Work</h2>
+          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Case studies</p>
+          <h2 class="text-h2 text-primary">Systems I've Shipped</h2>
         </div>
         <a href="/projects" class="hidden md:inline-flex items-center gap-2 text-sm text-secondary hover:text-accent transition-colors duration-300 group">
-          View all projects
+          All case studies
           <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
         </a>
       </div>
@@ -343,19 +357,22 @@ const iconSkills = [
                     </div>
                     {project.live ? (
                       <a href={project.live} target="_blank" rel="noopener noreferrer" class="group/title inline-flex items-center gap-2 relative z-20 cursor-pointer">
-                        <h3 class="text-2xl font-bold font-heading text-primary group-hover/title:text-accent transition-colors">{project.name}</h3>
+                        <h3 class="text-2xl font-bold font-heading text-primary group-hover/title:text-accent transition-colors">{project.title}</h3>
                         <svg class="w-5 h-5 text-muted group-hover/title:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                       </a>
                     ) : (
-                      <h3 class="text-2xl font-bold font-heading text-primary">{project.name}</h3>
+                      <h3 class="text-2xl font-bold font-heading text-primary">{project.title}</h3>
                     )}
                   </div>
                   <span class="flex-shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-accent/10 text-accent border border-accent/20">
-                    {project.metric}
+                    {project.metrics[0].value} {project.metrics[0].label.toLowerCase()}
                   </span>
                 </div>
 
-                <p class="text-body text-muted leading-relaxed max-w-xl">{project.description}</p>
+                <p class="cs-label">Problem</p>
+                <p class="text-body text-muted leading-relaxed max-w-xl">{project.problem}</p>
+                <p class="cs-label mt-5">Trade-off</p>
+                <p class="text-sm text-secondary leading-relaxed max-w-xl">{project.tradeoff}</p>
 
                 <!-- Tech stack — inline text, no chips -->
                 <p class="mt-5 text-small text-muted/70">
@@ -377,7 +394,7 @@ const iconSkills = [
               </div>
 
               <!-- Right: browser-framed screenshot -->
-              <a href={project.live || project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name}`} class="md:w-1/2 lg:w-[480px] min-h-[250px] project-visual border-t md:border-t-0 md:border-l border-border/30 overflow-hidden relative flex items-center justify-center p-6 lg:p-9 z-20 cursor-pointer">
+              <a href={project.live || project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} class="md:w-1/2 lg:w-[480px] min-h-[250px] project-visual border-t md:border-t-0 md:border-l border-border/30 overflow-hidden relative flex items-center justify-center p-6 lg:p-9 z-20 cursor-pointer">
                 <div class="browser-frame relative w-full">
                   <div class="browser-bar">
                     <span class="browser-dot bg-[#ff5f57]"></span>
@@ -385,7 +402,7 @@ const iconSkills = [
                     <span class="browser-dot bg-[#28c840]"></span>
                     <span class="browser-url">{(project.live || project.github).replace('https://', '')}</span>
                   </div>
-                  <img src={project.image} alt={`${project.name} screenshot`} loading="lazy" class="w-full h-auto block" />
+                  <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" class="w-full h-auto block" />
                 </div>
               </a>
             </div>
@@ -421,6 +438,36 @@ const iconSkills = [
   </section>
 
   <!-- Section Divider -->
+  <div class="section-divider max-w-container mx-auto"></div>
+
+
+  <!-- ============================================================ -->
+  <!-- HOW I ENGINEER                                               -->
+  <!-- ============================================================ -->
+  <section class="py-24 md:py-32 relative">
+    <div class="max-w-container mx-auto px-6">
+      <div class="reveal mb-14">
+        <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Engineering principles</p>
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <h2 class="text-h2 text-primary">How I Think About Systems</h2>
+          <p class="text-body text-muted max-w-sm md:text-right">Each principle is tied to a decision in something I shipped.</p>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        {principles.map((pr, i) => (
+          <div class={`principle-card reveal reveal-delay-${i + 1}`}>
+            <span class="font-mono text-xs text-accent/70">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-2 text-lg font-semibold text-primary">{pr.title}</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">{pr.body}</p>
+            <a href={pr.href} class="mt-5 pt-4 border-t border-border/50 text-sm text-secondary hover:text-accent transition-colors">
+              <span class="text-accent font-medium">In practice:</span> {pr.evidence}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <div class="section-divider max-w-container mx-auto"></div>
 
   <!-- ============================================================ -->

@@ -593,3 +593,54 @@
     transform: translateY(0);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* System map + case studies                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .system-map {
+    @apply rounded-2xl border border-border/60 p-5 md:p-8;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(129, 140, 248, 0.08) 1px, transparent 0) 0 0 / 22px 22px,
+      #0b0b14;
+  }
+
+  .map-layer-label {
+    @apply font-mono text-[11px] uppercase tracking-widest text-muted mb-3;
+  }
+
+  .map-node {
+    @apply rounded-xl border border-border/70 bg-background-secondary/90 p-5;
+  }
+
+  .map-node--edge {
+    @apply py-4 text-center border-dashed;
+  }
+
+  .map-node--core {
+    border-color: rgba(129, 140, 248, 0.45);
+    background: linear-gradient(135deg, rgba(129, 140, 248, 0.12), rgba(192, 132, 252, 0.05)), #0e0e18;
+    box-shadow: 0 0 40px rgba(129, 140, 248, 0.08);
+  }
+
+  .map-connector {
+    @apply mx-auto my-2 h-8 w-px;
+    background: linear-gradient(to bottom, rgba(129, 140, 248, 0.1), rgba(129, 140, 248, 0.6));
+  }
+
+  .map-link {
+    @apply inline-flex items-center rounded-md border border-border px-2.5 py-1 text-xs text-secondary transition-colors;
+  }
+
+  .map-link:hover {
+    @apply border-accent/50 text-accent;
+  }
+
+  .cs-label {
+    @apply font-mono text-[11px] uppercase tracking-widest text-accent mb-2;
+  }
+
+  .principle-card {
+    @apply rounded-2xl border border-border/60 bg-background-secondary/60 p-6 flex flex-col;
+  }
+}

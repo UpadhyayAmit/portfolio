@@ -3,92 +3,13 @@ import '../styles/global.css';
 import Layout from '../components/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { projects } from '../data/projects';
 
-const title = 'AI Projects by Amit Upadhyay | Azure OpenAI & .NET';
-const description = 'Selected projects by Amit Upadhyay: AI Wisdom, BazaarPulse, PyAnimate, How Things Work and SutraFlow — production-grade AI, fintech and EdTech platforms.';
+export const prerender = true;
 
-const projects = [
-  {
-    title: 'AI Wisdom',
-    tagline: 'Technical writing platform for AI Architecture and Engineering.',
-    image: '/aiwisdom.png',
-    stack: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
-    description:
-      'A learning platform dedicated to essays, guides, and case studies on building real-world AI systems. Designed for readability with an emphasis on production lessons rather than theory, with fast page loads and a clean reading experience.',
-    lesson: 'Content platforms must prioritize typography, reading experience, and zero-JS overhead.',
-    category: 'Blog Platform',
-    metrics: [
-      { label: 'Performance', value: '100 Lighthouse' },
-      { label: 'Architecture', value: 'Static Gen' },
-    ],
-    live: 'https://aiwisdom.dev',
-    github: 'https://github.com/UpadhyayAmit/aiwisdom.dev'
-  },
-  {
-    title: 'BazaarPulse',
-    tagline: 'Indian market intelligence platform with real-time NSE data.',
-    image: '/bazaarpulse.png',
-    stack: ['Next.js', 'Supabase', 'Redis', 'TypeScript'],
-    description:
-      'A comprehensive market platform featuring real-time NSE data, stock screeners, and analytics. Built with a resilient browser-like NSE client utilizing cookie management and Upstash Redis for intelligent caching during market hours. Integrates Supabase for portfolio and watchlist tracking with Row Level Security.',
-    lesson: 'Efficient caching and robust error handling are vital for public APIs.',
-    category: 'Fintech Platform',
-    metrics: [
-      { label: 'Data', value: 'Real-Time NSE' },
-      { label: 'Cache', value: 'Redis (Upstash)' },
-    ],
-    live: 'https://bazaarpulse.app',
-    github: 'https://github.com/UpadhyayAmit/bazaarpulse'
-  },
-  {
-    title: 'PyAnimate',
-    tagline: 'Interactive browser-based Python algorithm learning playground.',
-    image: '/pyanimate.png',
-    stack: ['Next.js', 'Pyodide', 'Monaco', 'Framer Motion'],
-    description:
-      'A fully client-side Python execution environment built with Pyodide (WebAssembly). Enables users to step through algorithm executions line-by-line with interactive visualizations and Big O complexity charts. Integrates Monaco Editor for professional code editing.',
-    lesson: 'WebAssembly unlocks powerful client-side capabilities without server costs.',
-    category: 'EdTech Tool',
-    metrics: [
-      { label: 'Runtime', value: 'Pyodide WASM' },
-      { label: 'Lessons', value: '50 Interactive' },
-    ],
-    live: 'https://pyanimate.com',
-    github: 'https://github.com/UpadhyayAmit/PyAnimate'
-  },
-  {
-    title: 'How Things Work',
-    tagline: 'Visual encyclopedia explaining internal technologies.',
-    image: '/howthingswork.png',
-    stack: ['Next.js', 'React Flow', 'Framer Motion', 'Zustand'],
-    description:
-      'An interactive platform that uses animated diagrams, step-through visualizations, and interactive code editors to explain the internals of technologies like React Fiber, Azure Functions, and .NET Garbage Collection.',
-    lesson: 'Complex technical concepts are best taught through interactive visual traversal.',
-    category: 'Education Platform',
-    metrics: [
-      { label: 'Visuals', value: 'React Flow' },
-      { label: 'Content', value: 'MDX' },
-    ],
-    live: 'https://www.howthingswork.live',
-    github: 'https://github.com/UpadhyayAmit/howthingswork'
-  },
-  {
-    title: 'SutraFlow',
-    tagline: 'Interactive Vedic Mathematics learning platform.',
-    image: '/sutraflow.png',
-    stack: ['Next.js', 'KaTeX', 'Framer Motion', 'Vitest'],
-    description:
-      'A platform to teach students mental math techniques using Vedic Mathematics. Guides learners through Watch, Guided Practice, and Mental Math modes with step-by-step animations and mathematically validated problem generation.',
-    lesson: 'Teaching algorithms requires deep conceptual proofs alongside practice.',
-    category: 'EdTech Tool',
-    metrics: [
-      { label: 'Math', value: 'KaTeX Rendering' },
-      { label: 'Testing', value: '100% Coverage' },
-    ],
-    live: 'https://www.sutraflow.app',
-    github: 'https://github.com/UpadhyayAmit/SutraFlow'
-  }
-];
+const title = 'Case Studies | Systems Built by Amit Upadhyay';
+const description = 'Architecture case studies by Amit Upadhyay: the problem, constraints, design and trade-offs behind AI Wisdom, BazaarPulse, PyAnimate, How Things Work and SutraFlow.';
+
 ---
 
 <Layout title={title} description={description}>
@@ -101,12 +22,12 @@ const projects = [
 
     <div class="relative max-w-container mx-auto px-6">
       <div class="max-w-3xl">
-        <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3 animate-fade-in">Portfolio</p>
+        <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3 animate-fade-in">Case studies</p>
         <h1 class="text-h1-mobile md:text-h1 text-primary animate-fade-in-up">
-          Selected <span class="text-accent">Work</span>
+          Systems I've <span class="text-accent">Built</span>
         </h1>
         <p class="mt-6 text-body-lg text-secondary animate-fade-in-up" style="animation-delay: 0.2s;">
-          Production-grade AI systems, tools, and experiments.
+          Each one starts with a problem and a set of constraints. Here is what I designed, and what I traded away to get it.
         </p>
       </div>
     </div>
@@ -116,7 +37,7 @@ const projects = [
   <section class="pb-24 md:pb-32">
     <div class="max-w-container mx-auto px-6 space-y-8">
       {projects.map((project, i) => (
-        <article class={`glow-card rounded-2xl overflow-hidden reveal reveal-delay-${(i % 4) + 1}`}>
+        <article id={project.slug} class={`glow-card rounded-2xl overflow-hidden scroll-mt-28 reveal reveal-delay-${(i % 4) + 1}`}>
           <!-- Image in browser frame -->
           <a href={project.live || project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} class="block w-full overflow-hidden project-visual border-b border-border/50 relative z-20 cursor-pointer p-5 md:p-10">
             <div class="browser-frame relative max-w-4xl mx-auto">
@@ -158,9 +79,28 @@ const projects = [
             )}
             <p class="mt-2 text-body-lg text-secondary">{project.tagline}</p>
 
-            <p class="mt-6 text-body text-muted leading-relaxed max-w-2xl">
-              {project.description}
-            </p>
+            <div class="mt-8 grid md:grid-cols-2 gap-x-10 gap-y-7">
+              <div>
+                <p class="cs-label">Problem</p>
+                <p class="text-body text-muted leading-relaxed">{project.problem}</p>
+              </div>
+              <div>
+                <p class="cs-label">Constraints</p>
+                <ul class="space-y-1.5 text-sm text-muted leading-relaxed list-disc pl-4 marker:text-accent/60">
+                  {project.constraints.map((c) => <li>{c}</li>)}
+                </ul>
+              </div>
+              <div>
+                <p class="cs-label">Design</p>
+                <ul class="space-y-1.5 text-sm text-secondary leading-relaxed list-disc pl-4 marker:text-accent/60">
+                  {project.design.map((d) => <li>{d}</li>)}
+                </ul>
+              </div>
+              <div>
+                <p class="cs-label">Trade-off</p>
+                <p class="text-sm text-secondary leading-relaxed">{project.tradeoff}</p>
+              </div>
+            </div>
 
             <div class="mt-6 flex flex-wrap gap-3 relative z-20">
               {project.live && (

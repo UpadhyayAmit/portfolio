@@ -1,0 +1,67 @@
+---
+// Architecture map of aiwisdom.dev: who consumes it, the platform, and its subsystems.
+import { aiwisdomStats, aiwisdomSubsystems } from '../data/aiwisdom';
+
+const consumers = [
+  { name: 'Engineers', via: 'Browser' },
+  { name: 'AI agents', via: 'MCP · OpenAPI · llms.txt' },
+  { name: 'Aggregators', via: 'RSS · Updates API · Sitemaps' },
+];
+---
+
+<div class="system-map">
+  <!-- Consumers -->
+  <p class="map-layer-label">Consumers</p>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    {consumers.map((c) => (
+      <div class="map-node map-node--edge">
+        <p class="font-heading font-semibold text-primary text-sm">{c.name}</p>
+        <p class="font-mono text-[11px] text-muted mt-1">{c.via}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="map-connector" aria-hidden="true"></div>
+
+  <!-- Platform -->
+  <div class="map-node map-node--core">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <div>
+        <p class="font-mono text-[11px] text-accent uppercase tracking-widest">Platform</p>
+        <p class="font-heading font-bold text-primary text-lg mt-1">aiwisdom.dev</p>
+      </div>
+      <p class="font-mono text-xs text-muted">Next.js · Vercel · read-only MCP over Streamable HTTP</p>
+    </div>
+  </div>
+
+  <div class="map-connector" aria-hidden="true"></div>
+
+  <!-- Subsystems -->
+  <p class="map-layer-label">Subsystems</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {aiwisdomSubsystems.map((s, i) => (
+      <div class="map-node">
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-xs text-accent/70 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="font-heading font-semibold text-primary">{s.name}</h3>
+        </div>
+        <p class="mt-2 text-sm text-muted leading-relaxed">{s.summary}</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {s.items.map((it) => (
+            <a href={it.href} target="_blank" rel="noopener noreferrer" class="map-link">{it.label} ↗</a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Stats -->
+  <div class="mt-6 grid grid-cols-2 md:grid-cols-5 gap-px rounded-xl overflow-hidden border border-border/60 bg-border/60">
+    {aiwisdomStats.map((s) => (
+      <div class="bg-background-secondary px-4 py-4 text-center last:col-span-2 md:last:col-span-1">
+        <p class="font-heading font-bold text-2xl gradient-text">{s.value}</p>
+        <p class="mt-1 text-[11px] uppercase tracking-widest text-muted">{s.label}</p>
+      </div>
+    ))}
+  </div>
+</div>

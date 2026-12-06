@@ -1,0 +1,65 @@
+name: Site health
+
+# Once a week, checks the LIVE site the way a crawler would: every sitemap URL must answer 200,
+# be indexable and declare its own canonical, and an unknown URL must answer 404
+# (scripts/ci/site-health.mjs). Separate from the deploy pipeline, which never fetches the live
+# site. A failure turns the run red and opens or updates one issue labelled site-health.
+# Monday 03:15 UTC is 07:15 in Dubai.
+
+on:
+  schedule:
+    - cron: '15 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-health
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    name: Every sitemap URL answers 200
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Crawl the sitemap
+        id: crawl
+        shell: bash
+        run: |
+          set +e
+          BASE=https://www.amitupadhyay.com node scripts/ci/site-health.mjs 2>&1 | tee "$RUNNER_TEMP/health.txt"
+          rc=${PIPESTATUS[0]}
+          { echo "## Site health"; echo '```'; tail -n 40 "$RUNNER_TEMP/health.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+      - name: Open or update the tracking issue
+        if: failure() && steps.crawl.outcome == 'failure'
+        uses: actions/github-script@v9
+        env:
+          REPORT_FILE: ${{ runner.temp }}/health.txt
+        with:
+          script: |
+            const fs = require('fs');
+            const tail = fs.readFileSync(process.env.REPORT_FILE, 'utf8').split('\n').slice(-40).join('\n');
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = `The weekly site health check failed.\n\nRun: ${runUrl}\n\n\`\`\`\n${tail}\n\`\`\``;
+            const label = 'site-health';
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 1,
+            });
+            if (open.length) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title: 'Site health check failed', labels: [label], body });
+            }

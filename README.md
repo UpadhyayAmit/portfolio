@@ -53,4 +53,8 @@ npm run build
 
 ## Deployment
 
-Deployed automatically to Vercel on every push to `main`.
+GitHub Actions builds and checks every PR (`ci.yml`). A merge to `main` builds on GitHub, runs the
+pre-deploy gate and uploads the prebuilt output to Vercel with the CLI (`vercel-production.yml`).
+Vercel Git deployments and previews are off. Setup and run modes: [.github/workflows/README.md](.github/workflows/README.md).
+
+Branches: `feature/<topic>` or `bug/<topic>` from `main`, merged by PR.

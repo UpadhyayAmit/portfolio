@@ -7,7 +7,8 @@ Personal portfolio site for Amit Upadhyay (amitupadhyay.com) — AI Systems Arch
 ```bash
 npm install
 npm run dev        # astro dev — http://localhost:4321
-npm run build        # astro build → dist/
+npm run build      # astro build → .vercel/output/
+node scripts/ci/verify-build.mjs   # same gate CI runs
 npm run preview
 ```
 
@@ -17,10 +18,17 @@ Astro 5 (`output: 'server'`, `@astrojs/vercel` adapter — needed for `/api/cont
 
 ## Conventions
 
-- **No central content file** (unlike sibling `swatiupadhyay`) — each page (`src/pages/*.astro`) defines its own content arrays inline in the frontmatter (`projects`, `capabilities`, `timeline`, `contactLinks`, etc.). Edit the specific page file for copy/project changes.
+- **Project and aiwisdom.dev content lives in `src/data/`**: `projects.ts` (case studies: problem, constraints, design, trade-off, lesson; used by `/` and `/projects`) and `aiwisdom.ts` (subsystems and rounded-down figures). Other pages still define their own arrays inline in the frontmatter (`capabilities`, `principles`, `timeline`, `contactLinks`, etc.).
+- Pages are prerendered (`export const prerender = true`) except `/writing`, `/rss.xml` and `/api/contact`. Keep new static pages prerendered.
 - `src/pages/api/contact.ts` (`export const prerender = false`) uses the same anti-spam pattern as `SutraFlow`/`FairFare`/`swatiupadhyay`: honeypot field, timing check, MX record lookup, domain/email blocklists, spam regex, in-memory rate limit (3 req/10min). Follow this pattern for any new form endpoint.
 - `src/pages/rss.xml.js` is a hand-maintained list of project launches (not auto-generated from content) — add a new entry when shipping a new project.
 - Reveal-on-scroll animations use a shared `IntersectionObserver` pattern duplicated per page (`.reveal` / `.reveal-delay-N` classes + inline `<script>`) — copy this exact snippet rather than inventing a new animation approach.
+
+## Branches and deploys
+
+- Branch from `main` as `feature/<topic>` or `bug/<topic>`; open a PR; Amit merges manually.
+- PRs run `.github/workflows/ci.yml` (build + sitemap/canonical gate) on GitHub Actions. There are no Vercel previews.
+- A merge to `main` deploys only through `.github/workflows/vercel-production.yml` (GitHub build, prebuilt upload via Vercel CLI). Vercel Git deployments are off (`vercel.json`). See `.github/workflows/README.md`.
 
 <!-- mermaid-ai-skills:start -->
 ## Mermaid Diagrams

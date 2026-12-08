@@ -2,6 +2,7 @@
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
+  { label: 'Recipes', href: '/recipes' },
   { label: 'Projects', href: '/projects' },
   { label: 'About', href: '/about' },
   { label: 'Writing', href: '/writing' },
@@ -50,7 +51,7 @@ const navLinks = [
           href="/contact"
           class="hidden md:inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-accent text-white hover:bg-accent-hover transition-all duration-200 hover:-translate-y-0.5"
         >
-          Let's Talk
+          Connect
         </a>
 
         <!-- Mobile Menu Button -->
@@ -88,7 +89,7 @@ const navLinks = [
           href="/contact"
           class="block text-center px-4 py-3 rounded-xl text-sm font-medium bg-accent text-white hover:bg-accent-hover transition-all duration-200"
         >
-          Let's Talk
+          Connect
         </a>
       </div>
     </div>

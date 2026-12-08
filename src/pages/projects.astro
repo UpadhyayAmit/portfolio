@@ -7,8 +7,8 @@ import { projects } from '../data/projects';
 
 export const prerender = true;
 
-const title = 'Case Studies | Systems Built by Amit Upadhyay';
-const description = 'Architecture case studies by Amit Upadhyay: the problem, constraints, design and trade-offs behind AI Wisdom, BazaarPulse, PyAnimate, How Things Work and SutraFlow.';
+const title = 'Projects | What Each Tool Explains, and How It Is Built | Amit Upadhyay';
+const description = 'Five tools by Amit Upadhyay that show developers how things work (AI systems, algorithms, runtimes, market indicators, mental maths) and the engineering behind each one.';
 
 ---
 
@@ -22,12 +22,12 @@ const description = 'Architecture case studies by Amit Upadhyay: the problem, co
 
     <div class="relative max-w-container mx-auto px-6">
       <div class="max-w-3xl">
-        <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3 animate-fade-in">Case studies</p>
+        <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3 animate-fade-in">Projects</p>
         <h1 class="text-h1-mobile md:text-h1 text-primary animate-fade-in-up">
-          Systems I've <span class="text-accent">Built</span>
+          What each one <span class="text-accent">explains</span>
         </h1>
         <p class="mt-6 text-body-lg text-secondary animate-fade-in-up" style="animation-delay: 0.2s;">
-          Each one starts with a problem and a set of constraints. Here is what I designed, and what I traded away to get it.
+          Each tool makes one kind of system visible: what it explains, how it shows you, and where to start. Below that, the engineering: the problem, the constraints, and what I traded away.
         </p>
       </div>
     </div>
@@ -79,7 +79,18 @@ const description = 'Architecture case studies by Amit Upadhyay: the problem, co
             )}
             <p class="mt-2 text-body-lg text-secondary">{project.tagline}</p>
 
-            <div class="mt-8 grid md:grid-cols-2 gap-x-10 gap-y-7">
+            <div class="mt-8 rounded-xl border border-accent/25 bg-accent/[0.04] p-6">
+              <p class="cs-label">Explains</p>
+              <p class="text-body-lg text-primary leading-relaxed">{project.explains}</p>
+              <p class="cs-label mt-5">How it shows you</p>
+              <ul class="space-y-1.5 text-sm text-secondary leading-relaxed list-disc pl-4 marker:text-accent/60">
+                {project.method.map((m) => <li>{m}</li>)}
+              </ul>
+              <a href={project.tryIt.href} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline underline-offset-4 relative z-20">{project.tryIt.label} ↗</a>
+            </div>
+
+            <p class="mt-10 font-heading text-sm font-semibold text-primary/80 uppercase tracking-widest">Under the hood</p>
+            <div class="mt-5 grid md:grid-cols-2 gap-x-10 gap-y-7">
               <div>
                 <p class="cs-label">Problem</p>
                 <p class="text-body text-muted leading-relaxed">{project.problem}</p>

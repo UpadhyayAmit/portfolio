@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import Layout from '../components/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import RecipeCard from '../components/RecipeCard.astro';
+import { recipes } from '../data/recipes';
+
+export const prerender = true;
+
+const title = 'Engineering Recipes | How Things Work, Step by Step | Amit Upadhyay';
+const description = 'Short engineering recipes by Amit Upadhyay: RSI, RAG retrieval, bubble sort, Vedic multiplication and React rendering. Ingredients, method, formula and a worked example, each linking to a tool where you can run it.';
+---
+
+<Layout title={title} description={description}>
+  <Navbar slot="navbar" />
+
+  <section class="relative pt-32 pb-12 md:pt-40 md:pb-16 overflow-hidden">
+    <div class="absolute inset-0 bg-grid opacity-30"></div>
+    <div class="relative max-w-container mx-auto px-6">
+      <div class="max-w-3xl">
+        <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3 animate-fade-in">Recipes</p>
+        <h1 class="text-h1-mobile md:text-h1 text-primary animate-fade-in-up">
+          Engineering, <span class="text-accent">written as recipes</span>
+        </h1>
+        <p class="mt-6 text-body-lg text-secondary animate-fade-in-up" style="animation-delay: 0.2s;">
+          One mechanism per recipe: the ingredients, the method, the formula, and a taste test with real numbers.
+          Then a link to the tool where you can cook it yourself.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-2">
+          {recipes.map((r) => (
+            <a href={`#${r.slug}`} class="map-link">{r.title}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-24 md:pb-32">
+    <div class="max-w-container mx-auto px-6 space-y-6">
+      {recipes.map((r) => <RecipeCard recipe={r} interactive={r.slug === 'rsi'} />)}
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Layout>

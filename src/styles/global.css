@@ -644,3 +644,17 @@
     @apply rounded-2xl border border-border/60 bg-background-secondary/60 p-6 flex flex-col;
   }
 }
+
+/* Recipes */
+@layer components {
+  .recipe-card {
+    @apply rounded-2xl border border-border/60 p-6 md:p-8;
+    background: linear-gradient(160deg, rgba(129, 140, 248, 0.06), rgba(14, 14, 24, 0.9) 40%), #0e0e18;
+  }
+  .recipe-formula {
+    @apply font-mono text-[13px] text-primary whitespace-pre-wrap rounded-lg border border-accent/25 bg-accent/[0.06] px-3 py-2.5;
+  }
+  .recipe-input {
+    @apply mt-1 block w-28 rounded-lg border border-border bg-background px-3 py-1.5 text-sm text-primary focus:outline-none focus:border-accent;
+  }
+}

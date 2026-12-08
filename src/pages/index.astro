@@ -6,11 +6,13 @@ import Footer from '../components/Footer.astro';
 import Button from '../components/Button.astro';
 import SystemMap from '../components/SystemMap.astro';
 import { projects } from '../data/projects';
+import { recipes } from '../data/recipes';
+import RecipeCard from '../components/RecipeCard.astro';
 
 export const prerender = true;
 
-const title = 'Amit Upadhyay | AI Systems Architect in Dubai | Azure & .NET';
-const description = 'Amit Upadhyay is a systems architect in Dubai who designs and builds production AI and distributed systems on Azure and .NET, including aiwisdom.dev, an AI certification and knowledge platform.';
+const title = 'Amit Upadhyay | Engineer Explaining How Systems Work | Azure, .NET & AI';
+const description = 'Amit Upadhyay is a Dubai-based engineer with 14+ years on Azure and .NET who builds tools that show developers how things work: AI systems, algorithms, runtimes, market indicators and the maths behind them.';
 
 const capabilities = [
   {
@@ -33,47 +35,103 @@ const capabilities = [
   },
 ];
 
-const featured = ['aiwisdom', 'bazaarpulse', 'pyanimate'];
-const recentWork = featured.map((slug) => projects.find((p) => p.slug === slug)!);
 
 const stats = [
   { value: '14+', label: 'Years engineering' },
-  { value: '5', label: 'Live products' },
-  { value: '2,600+', label: 'Exam questions shipped' },
-  { value: 'Dubai', label: 'Based in UAE' },
+  { value: '5', label: 'Live learning tools' },
+  { value: '175+', label: 'Engineering articles' },
+  { value: '2,600+', label: 'Explained exam questions' },
 ];
 
-const principles = [
+const recipe = [
   {
-    title: 'Start from constraints, not tools',
-    body: 'Write down what must never happen and what it may cost before picking a stack. The architecture falls out of the constraints.',
-    evidence: 'PyAnimate: untrusted code must never reach a server, so Python runs in the browser via WebAssembly.',
-    href: '/projects#pyanimate',
+    step: 'Find the mechanism',
+    body: 'Skip the summary. Work out what actually happens inside: the loop, the formula, the request path, the state change.',
+    example: 'How Things Work traces what React, the .NET CLR and ASP.NET Core do at runtime.',
+    href: '/projects#howthingswork',
   },
   {
-    title: 'Isolate what you do not control',
-    body: 'Third-party APIs, models and networks fail. Put them behind one boundary, cache aggressively, and degrade on purpose.',
-    evidence: 'BazaarPulse: the NSE client and its cookie refresh live behind one module with a Redis cache in front.',
+    step: 'Show the maths and the state',
+    body: 'Put the formula, the variables and the call stack on screen. If a number appears, show where it came from.',
+    example: 'BazaarPulse’s RSI guide shows RSI = 100 − 100 / (1 + RS); the same formula, in TypeScript, runs on every NSE stock page.',
     href: '/projects#bazaarpulse',
   },
   {
-    title: 'Design for machines as well as people',
-    body: 'AI agents are now users. Expose content and capabilities through stable, typed interfaces, not just HTML.',
-    evidence: 'aiwisdom.dev: public MCP server, OpenAPI spec, llms.txt and a Markdown copy of every article.',
-    href: '/projects#aiwisdom',
+    step: 'Let people step through it',
+    body: 'Understanding comes from running it slowly, one step at a time, and watching what changes.',
+    example: 'PyAnimate animates Python line by line; SutraFlow plays each shortcut as a step-by-step demo.',
+    href: '/projects#pyanimate',
   },
   {
-    title: 'Make correctness testable',
-    body: 'If you cannot test it, you cannot change it safely. That includes prompts, generated content and maths.',
-    evidence: 'SutraFlow: every generated problem is validated by tests. aiwisdom.dev ships a Prompt Lab for prompt regression.',
-    href: '/projects#sutraflow',
+    step: 'Hand over the recipe',
+    body: 'Finish with something you can do yourself: practise, test, build. A recipe is only good if someone else can cook it.',
+    example: 'aiwisdom.dev ends each topic with practice and a template; its mock exams explain every answer.',
+    href: '/projects#aiwisdom',
   },
 ];
 
-const ecosystem = [
-  { name: 'How Things Work', tag: 'Visual reference', href: 'https://www.howthingswork.live', image: '/howthingswork.png' },
-  { name: 'SutraFlow', tag: 'Vedic maths', href: 'https://www.sutraflow.app', image: '/sutraflow.png' },
+const signature = recipes.find((r) => r.slug === 'rsi')!;
+
+const audiences = [
+  {
+    who: 'Engineers moving into AI',
+    need: 'You know how to ship software. You want to know how RAG, agents and evals behave in production.',
+    path: 'Start with the aiwisdom.dev roadmap',
+    href: 'https://www.aiwisdom.dev/start-here',
+  },
+  {
+    who: 'Certification candidates',
+    need: 'You are preparing for an AI exam and want practice that explains why an answer is right.',
+    path: 'Take a free mock exam',
+    href: 'https://www.aiwisdom.dev/playground/mock-exams',
+  },
+  {
+    who: 'Teams building on Azure, .NET and AI',
+    need: 'You need someone who has shipped it to look at your design, your trade-offs, or your RAG pipeline.',
+    path: 'Ask for advice',
+    href: '/contact',
+  },
 ];
+
+const ladder = [
+  {
+    step: 'Learn free',
+    body: 'Five browser tools and 175+ articles. No sign-up needed to start.',
+    links: [
+      { label: 'Recipes', href: '/recipes' },
+      { label: 'aiwisdom.dev', href: 'https://www.aiwisdom.dev' },
+      { label: 'PyAnimate', href: 'https://pyanimate.com' },
+    ],
+  },
+  {
+    step: 'Follow along',
+    body: 'New recipes, articles and certification updates as they ship.',
+    links: [
+      { label: 'YouTube', href: 'https://www.youtube.com/@AIWisdomDev' },
+      { label: 'Discord', href: 'https://discord.gg/g4rG7Z3aG' },
+      { label: 'X', href: 'https://x.com/aiwisdomdev' },
+      { label: 'RSS', href: 'https://www.aiwisdom.dev/rss.xml' },
+    ],
+  },
+  {
+    step: 'Ask me',
+    body: 'Stuck on the maths or the mechanism? Or a team that wants a second pair of eyes? Write to me.',
+    links: [
+      { label: 'Ask a question', href: '/contact' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/amitupadhyay-ai/' },
+    ],
+  },
+];
+
+const startHere = [
+  { goal: 'Build AI systems that hold up in production', path: 'aiwisdom.dev roadmap', detail: '26 steps, RAG to shipping', href: 'https://www.aiwisdom.dev/start-here' },
+  { goal: 'Prepare for an AI certification', path: 'aiwisdom.dev mock exams', detail: 'Every answer explained', href: 'https://www.aiwisdom.dev/playground/mock-exams' },
+  { goal: 'Understand algorithms and Big O', path: 'PyAnimate tracks', detail: '5 tracks, 50+ lessons', href: 'https://pyanimate.com/en/tracks/foundation' },
+  { goal: 'Know what React or the CLR does at runtime', path: 'How Things Work', detail: 'Interactive knowledge map', href: 'https://www.howthingswork.live' },
+  { goal: 'Read a stock chart and know the maths', path: 'BazaarPulse indicator guides', detail: '10 indicators, formula to signal', href: 'https://bazaarpulse.app/learn' },
+  { goal: 'Do mental maths faster, and know why it works', path: 'SutraFlow learning path', detail: '16 sutras, 5 levels', href: 'https://www.sutraflow.app/learn' },
+];
+
 
 const iconSkills = [
   {
@@ -174,24 +232,24 @@ const iconSkills = [
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400"></span>
         </span>
-        Open to Advisory
+        Want the maths or the recipe? Let's connect
       </a>
 
       <!-- Heading -->
       <h1 class="text-h1-mobile md:text-h1 text-primary font-heading tracking-tighter animate-fade-in-up max-w-4xl" style="animation-delay: 0.35s;">
-        I architect systems<br class="hidden lg:block" />
-        <span class="gradient-text-animated">and build them.</span>
+        How things work,<br class="hidden lg:block" />
+        <span class="gradient-text-animated">through an engineer's eye.</span>
       </h1>
 
       <!-- Bio -->
       <p class="mt-6 text-body-lg text-secondary max-w-xl leading-relaxed animate-fade-in-up" style="animation-delay: 0.45s;">
-        AI Systems Architect with 14+ years on Azure and .NET. I take a problem from constraints to running software: data flow, failure modes, cost, and the code itself. Below is the evidence, starting with <a href="#flagship" class="text-primary underline decoration-accent/50 underline-offset-4 hover:text-accent">aiwisdom.dev</a>.
+        I'm Amit, an engineer with 14+ years on Azure and .NET. I build systems, and then I build tools that show other developers how they work: the mechanism, the maths, step by step. Engineering written as a recipe anyone can cook.
       </p>
 
       <!-- CTAs -->
       <div class="mt-10 flex flex-wrap items-center justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.55s;">
-        <Button href="/projects" variant="primary" size="lg">
-          See the case studies
+        <Button href="#signature-recipe" variant="primary" size="lg">
+          Taste a recipe
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
         </Button>
         <Button href="https://aiwisdom.dev" variant="secondary" size="lg" external>
@@ -199,6 +257,7 @@ const iconSkills = [
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
         </Button>
       </div>
+
 
 
     </div>
@@ -246,18 +305,215 @@ const iconSkills = [
 
 
   <!-- ============================================================ -->
+  <!-- WHO IT'S FOR                                                 -->
+  <!-- ============================================================ -->
+  <section class="pt-16 pb-8">
+    <div class="max-w-container mx-auto px-6">
+      <p class="text-xs font-medium text-accent uppercase tracking-widest mb-6 reveal">Who this is for</p>
+      <div class="grid md:grid-cols-3 gap-4">
+        {audiences.map((a, i) => (
+          <a href={a.href} target={a.href.startsWith('http') ? '_blank' : undefined} rel={a.href.startsWith('http') ? 'noopener noreferrer' : undefined} class={`principle-card group hover:border-accent/50 transition-colors reveal reveal-delay-${i + 1}`}>
+            <h3 class="text-base font-semibold text-primary">{a.who}</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed flex-1">{a.need}</p>
+            <p class="mt-4 text-sm font-medium text-accent group-hover:underline underline-offset-4">{a.path} →</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- THE RECIPE                                                   -->
+  <!-- ============================================================ -->
+  <section id="recipe" class="py-24 md:py-28 relative scroll-mt-24">
+    <div class="max-w-container mx-auto px-6">
+      <div class="reveal mb-14 grid md:grid-cols-[1fr_1.1fr] gap-6 md:gap-14 items-end">
+        <div>
+          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">The method</p>
+          <h2 class="text-h2 text-primary">Engineering as a recipe</h2>
+        </div>
+        <p class="text-body text-muted">
+          Every tool I build follows the same four steps. It is how I learn a system myself, turned into something you can use.
+        </p>
+      </div>
+      <ol class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {recipe.map((r, i) => (
+          <li class={`principle-card reveal reveal-delay-${i + 1}`}>
+            <span class="font-mono text-xs text-accent/80">Step {i + 1}</span>
+            <h3 class="mt-2 text-lg font-semibold text-primary">{r.step}</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed flex-1">{r.body}</p>
+            <a href={r.href} class="mt-5 pt-4 border-t border-border/50 text-sm text-secondary hover:text-accent transition-colors">
+              <span class="text-accent font-medium">e.g.</span> {r.example}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-container mx-auto"></div>
+
+  <!-- ============================================================ -->
+  <!-- SIGNATURE RECIPE                                             -->
+  <!-- ============================================================ -->
+  <section id="signature-recipe" class="py-20 md:py-24 scroll-mt-24">
+    <div class="max-w-container mx-auto px-6">
+      <div class="reveal mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Taste one</p>
+          <h2 class="text-h2 text-primary">A recipe, start to finish</h2>
+        </div>
+        <a href="/recipes" class="inline-flex items-center gap-2 text-sm text-secondary hover:text-accent transition-colors">All {recipes.length} recipes →</a>
+      </div>
+      <div class="reveal">
+        <RecipeCard recipe={signature} interactive />
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-container mx-auto"></div>
+
+  <!-- ============================================================ -->
+  <!-- WHAT EACH PROJECT EXPLAINS                                  -->
+  <!-- ============================================================ -->
+  <section class="py-28 md:py-32 relative">
+    <div class="relative max-w-container mx-auto px-6">
+      <div class="flex items-end justify-between mb-16 reveal">
+        <div>
+          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Projects</p>
+          <h2 class="text-h2 text-primary">What Each Project Explains</h2>
+        </div>
+        <a href="/projects" class="hidden md:inline-flex items-center gap-2 text-sm text-secondary hover:text-accent transition-colors duration-300 group">
+          How they are built
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+        </a>
+      </div>
+
+      <div class="space-y-6">
+        {projects.map((project, i) => (
+          <div class={`glow-card rounded-2xl overflow-hidden reveal reveal-delay-${(i % 4) + 1}`}>
+            <div class="flex flex-col md:flex-row">
+              <!-- Left: content -->
+              <div class="flex-1 p-8 md:p-10">
+                <!-- Header row -->
+                <div class="flex items-start justify-between gap-4 mb-5">
+                  <div>
+                    <div class="flex items-center gap-3 mb-1">
+                      <span class="index-number text-3xl">{String(i + 1).padStart(2, '0')}</span>
+                      <span class="text-xs font-medium text-muted uppercase tracking-widest">{project.category}</span>
+                    </div>
+                    {project.live ? (
+                      <a href={project.live} target="_blank" rel="noopener noreferrer" class="group/title inline-flex items-center gap-2 relative z-20 cursor-pointer">
+                        <h3 class="text-2xl font-bold font-heading text-primary group-hover/title:text-accent transition-colors">{project.title}</h3>
+                        <svg class="w-5 h-5 text-muted group-hover/title:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                      </a>
+                    ) : (
+                      <h3 class="text-2xl font-bold font-heading text-primary">{project.title}</h3>
+                    )}
+                  </div>
+                  <span class="flex-shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-accent/10 text-accent border border-accent/20">
+                    {project.metrics[0].value} {project.metrics[0].label.toLowerCase()}
+                  </span>
+                </div>
+
+                <p class="cs-label">Explains</p>
+                <p class="text-body text-secondary leading-relaxed max-w-xl">{project.explains}</p>
+                <p class="cs-label mt-5">How</p>
+                <ul class="space-y-1.5 text-sm text-muted leading-relaxed list-disc pl-4 marker:text-accent/60 max-w-xl">
+                  {project.method.map((m) => <li>{m}</li>)}
+                </ul>
+
+                <p class="mt-5 text-small text-muted/70">
+                  Stack: {project.stack.join(' · ')}
+                </p>
+
+                <div class="mt-6 flex flex-wrap gap-3 relative z-20">
+                  <a href={project.tryIt.href} target="_blank" rel="noopener noreferrer" class="link-btn !border-accent/40 !text-accent">{project.tryIt.label}
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                  </a>
+                  {project.live && (
+                    <a href={project.live} target="_blank" rel="noopener noreferrer" class="link-btn">Live site
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                    </a>
+                  )}
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" class="link-btn">Source
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <!-- Right: browser-framed screenshot -->
+              <a href={project.live || project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} class="md:w-1/2 lg:w-[480px] min-h-[250px] project-visual border-t md:border-t-0 md:border-l border-border/30 overflow-hidden relative flex items-center justify-center p-6 lg:p-9 z-20 cursor-pointer">
+                <div class="browser-frame relative w-full">
+                  <div class="browser-bar">
+                    <span class="browser-dot bg-[#ff5f57]"></span>
+                    <span class="browser-dot bg-[#febc2e]"></span>
+                    <span class="browser-dot bg-[#28c840]"></span>
+                    <span class="browser-url">{(project.live || project.github).replace('https://', '')}</span>
+                  </div>
+                  <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" class="w-full h-auto block" />
+                </div>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 md:hidden">
+        <a href="/projects" class="inline-flex items-center gap-2 text-sm text-secondary hover:text-accent transition-colors duration-300">
+          How they are built
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Divider -->
+  <div class="section-divider max-w-container mx-auto"></div>
+
+
+  <!-- ============================================================ -->
+  <!-- START HERE — learning paths                                 -->
+  <!-- ============================================================ -->
+  <section id="start-here" class="py-24 md:py-28 relative scroll-mt-24">
+    <div class="max-w-container mx-auto px-6">
+      <div class="reveal mb-12">
+        <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Start here</p>
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <h2 class="text-h2 text-primary">Pick what you want to understand</h2>
+          <p class="text-body text-muted max-w-sm md:text-right">Free, browser-based, no install.</p>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {startHere.map((s, i) => (
+          <a href={s.href} target="_blank" rel="noopener noreferrer" class={`principle-card group hover:border-accent/50 transition-colors reveal reveal-delay-${(i % 4) + 1}`}>
+            <p class="text-xs uppercase tracking-widest text-muted">I want to</p>
+            <h3 class="mt-1.5 text-base font-semibold text-primary leading-snug">{s.goal}</h3>
+            <p class="mt-4 text-sm text-accent group-hover:underline underline-offset-4">{s.path} ↗</p>
+            <p class="mt-1 text-xs text-muted">{s.detail}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-container mx-auto"></div>
+
+  <!-- ============================================================ -->
   <!-- FLAGSHIP SYSTEM — aiwisdom.dev                               -->
   <!-- ============================================================ -->
   <section id="flagship" class="py-24 md:py-28 relative scroll-mt-24">
     <div class="relative max-w-container mx-auto px-6">
       <div class="reveal grid md:grid-cols-[1fr_1.1fr] gap-8 md:gap-14 items-end mb-12">
         <div>
-          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Flagship system</p>
-          <h2 class="text-h2 text-primary">Built and run: <span class="gradient-text">aiwisdom.dev</span></h2>
+          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Under the hood</p>
+          <h2 class="text-h2 text-primary">How <span class="gradient-text">aiwisdom.dev</span> is built</h2>
         </div>
         <p class="text-body text-muted">
-          Not a blog. A platform with four subsystems: a certification engine, a structured knowledge base, interactive engineering tools,
-          and a machine interface that lets AI agents query it directly over MCP. Designed, built and operated by me.
+          The biggest of these tools is also a system in its own right: a certification engine, a structured knowledge base, interactive tools,
+          and a machine interface that lets AI agents query it over MCP. Designed, built and operated by me.
         </p>
       </div>
       <div class="reveal">
@@ -265,12 +521,13 @@ const iconSkills = [
       </div>
       <div class="mt-8 flex flex-wrap gap-4 reveal">
         <Button href="https://www.aiwisdom.dev/playground/mock-exams" variant="primary" external>Try a mock exam</Button>
-        <Button href="/projects#aiwisdom" variant="secondary">Read the case study</Button>
+        <Button href="/projects#aiwisdom" variant="secondary">Read how it was built</Button>
       </div>
     </div>
   </section>
 
   <div class="section-divider max-w-container mx-auto"></div>
+
 
   <!-- ============================================================ -->
   <!-- WHAT I BUILD — Athos editorial rows format                   -->
@@ -279,9 +536,9 @@ const iconSkills = [
     <div class="absolute inset-0 bg-dots opacity-30"></div>
     <div class="relative max-w-container mx-auto px-6">
       <div class="reveal">
-        <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Capabilities</p>
+        <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Day job</p>
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-          <h2 class="text-h2 text-primary">What I Build</h2>
+          <h2 class="text-h2 text-primary">What I Engineer</h2>
           <p class="text-body text-muted max-w-sm md:text-right">
             Full-stack AI engineering — from architecture to deployment.
           </p>
@@ -327,172 +584,28 @@ const iconSkills = [
   <div class="section-divider max-w-container mx-auto"></div>
 
   <!-- ============================================================ -->
-  <!-- RECENT WORK — cards with right-side abstract visual          -->
+  <!-- OFFER LADDER                                                 -->
   <!-- ============================================================ -->
-  <section class="py-28 md:py-32 relative">
-    <div class="relative max-w-container mx-auto px-6">
-      <div class="flex items-end justify-between mb-16 reveal">
-        <div>
-          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Case studies</p>
-          <h2 class="text-h2 text-primary">Systems I've Shipped</h2>
-        </div>
-        <a href="/projects" class="hidden md:inline-flex items-center gap-2 text-sm text-secondary hover:text-accent transition-colors duration-300 group">
-          All case studies
-          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
-        </a>
-      </div>
-
-      <div class="space-y-6">
-        {recentWork.map((project, i) => (
-          <div class={`glow-card rounded-2xl overflow-hidden reveal reveal-delay-${i + 1}`}>
-            <div class="flex flex-col md:flex-row">
-              <!-- Left: content -->
-              <div class="flex-1 p-8 md:p-10">
-                <!-- Header row -->
-                <div class="flex items-start justify-between gap-4 mb-5">
-                  <div>
-                    <div class="flex items-center gap-3 mb-1">
-                      <span class="index-number text-3xl">{String(i + 1).padStart(2, '0')}</span>
-                      <span class="text-xs font-medium text-muted uppercase tracking-widest">{project.category}</span>
-                    </div>
-                    {project.live ? (
-                      <a href={project.live} target="_blank" rel="noopener noreferrer" class="group/title inline-flex items-center gap-2 relative z-20 cursor-pointer">
-                        <h3 class="text-2xl font-bold font-heading text-primary group-hover/title:text-accent transition-colors">{project.title}</h3>
-                        <svg class="w-5 h-5 text-muted group-hover/title:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                      </a>
-                    ) : (
-                      <h3 class="text-2xl font-bold font-heading text-primary">{project.title}</h3>
-                    )}
-                  </div>
-                  <span class="flex-shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-accent/10 text-accent border border-accent/20">
-                    {project.metrics[0].value} {project.metrics[0].label.toLowerCase()}
-                  </span>
-                </div>
-
-                <p class="cs-label">Problem</p>
-                <p class="text-body text-muted leading-relaxed max-w-xl">{project.problem}</p>
-                <p class="cs-label mt-5">Trade-off</p>
-                <p class="text-sm text-secondary leading-relaxed max-w-xl">{project.tradeoff}</p>
-
-                <!-- Tech stack — inline text, no chips -->
-                <p class="mt-5 text-small text-muted/70">
-                  Stack: {project.stack.join(' · ')}
-                </p>
-
-                <div class="mt-6 flex flex-wrap gap-3 relative z-20">
-                  {project.live && (
-                    <a href={project.live} target="_blank" rel="noopener noreferrer" class="link-btn">Live site
-                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-                    </a>
-                  )}
-                  {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" class="link-btn">Source
-                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <!-- Right: browser-framed screenshot -->
-              <a href={project.live || project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} class="md:w-1/2 lg:w-[480px] min-h-[250px] project-visual border-t md:border-t-0 md:border-l border-border/30 overflow-hidden relative flex items-center justify-center p-6 lg:p-9 z-20 cursor-pointer">
-                <div class="browser-frame relative w-full">
-                  <div class="browser-bar">
-                    <span class="browser-dot bg-[#ff5f57]"></span>
-                    <span class="browser-dot bg-[#febc2e]"></span>
-                    <span class="browser-dot bg-[#28c840]"></span>
-                    <span class="browser-url">{(project.live || project.github).replace('https://', '')}</span>
-                  </div>
-                  <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" class="w-full h-auto block" />
-                </div>
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <!-- More from the studio -->
-      <div class="mt-12 reveal">
-        <p class="text-xs font-medium text-muted uppercase tracking-widest mb-4">Also building</p>
-        <div class="grid sm:grid-cols-2 gap-4">
-          {ecosystem.map((e) => (
-            <a href={e.href} target="_blank" rel="noopener noreferrer" class="eco-tile group">
-              <div class="rounded-lg overflow-hidden border border-white/10 mb-3">
-                <img src={e.image} alt={`${e.name} screenshot`} loading="lazy" class="w-full h-32 object-cover object-top group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="font-heading font-semibold text-primary">{e.name}</span>
-                <span class="text-xs text-muted">{e.tag}</span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div class="mt-8 md:hidden">
-        <a href="/projects" class="inline-flex items-center gap-2 text-sm text-secondary hover:text-accent transition-colors duration-300">
-          View all projects
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section Divider -->
-  <div class="section-divider max-w-container mx-auto"></div>
-
-
-  <!-- ============================================================ -->
-  <!-- HOW I ENGINEER                                               -->
-  <!-- ============================================================ -->
-  <section class="py-24 md:py-32 relative">
+  <section class="py-24 md:py-28">
     <div class="max-w-container mx-auto px-6">
-      <div class="reveal mb-14">
-        <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Engineering principles</p>
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-          <h2 class="text-h2 text-primary">How I Think About Systems</h2>
-          <p class="text-body text-muted max-w-sm md:text-right">Each principle is tied to a decision in something I shipped.</p>
-        </div>
-      </div>
-      <div class="grid md:grid-cols-2 gap-5">
-        {principles.map((pr, i) => (
-          <div class={`principle-card reveal reveal-delay-${i + 1}`}>
-            <span class="font-mono text-xs text-accent/70">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="mt-2 text-lg font-semibold text-primary">{pr.title}</h3>
-            <p class="mt-2 text-sm text-muted leading-relaxed">{pr.body}</p>
-            <a href={pr.href} class="mt-5 pt-4 border-t border-border/50 text-sm text-secondary hover:text-accent transition-colors">
-              <span class="text-accent font-medium">In practice:</span> {pr.evidence}
-            </a>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <div class="section-divider max-w-container mx-auto"></div>
-
-  <!-- ============================================================ -->
-  <!-- WRITING CTA                                                  -->
-  <!-- ============================================================ -->
-  <section class="py-24 md:py-32">
-    <div class="max-w-container mx-auto px-6">
-      <div class="relative overflow-hidden rounded-3xl border border-border/50 p-10 md:p-16 reveal">
-        <div class="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl"></div>
-
+      <div class="relative overflow-hidden rounded-3xl border border-border/50 p-8 md:p-14 reveal">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative">
-          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Blog</p>
-          <h2 class="text-h2 text-primary font-heading">
-            Writing on <span class="text-accent">AI Engineering</span>
-          </h2>
-          <p class="mt-4 text-body-lg text-muted max-w-xl">
-            Essays, guides, and case studies on building real-world AI systems.
-            Production lessons — not theory.
-          </p>
-          <div class="mt-8">
-            <Button href="https://aiwisdom.dev" variant="primary" external>
-              Read on AIWISDOM.dev
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
-            </Button>
+          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Next step</p>
+          <h2 class="text-h2 text-primary font-heading">Want the maths or the recipe? <span class="text-accent">Pick a door.</span></h2>
+          <div class="mt-10 grid md:grid-cols-3 gap-5">
+            {ladder.map((d, i) => (
+              <div class="principle-card">
+                <span class="font-mono text-xs text-accent/80">0{i + 1}</span>
+                <h3 class="mt-2 text-lg font-semibold text-primary">{d.step}</h3>
+                <p class="mt-2 text-sm text-muted leading-relaxed flex-1">{d.body}</p>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  {d.links.map((l) => (
+                    <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined} class="map-link">{l.label}</a>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -508,7 +621,7 @@ const iconSkills = [
     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
     <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400"></span>
   </span>
-  <span class="text-sm text-primary font-medium">Open to Advisory</span>
+  <span class="text-sm text-primary font-medium">Want the recipe? Connect</span>
   <svg class="w-3.5 h-3.5 text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
 </a>
 

@@ -1,0 +1,252 @@
+name: Vercel production
+
+# Build on GitHub, prove the build is good on the runner, then upload the prebuilt output to
+# Vercel once. Adapted from the aiwisdom-universe template; see .github/workflows/README.md.
+#
+# Vercel's own Git deployments are disabled (vercel.json sets git.deploymentEnabled to false),
+# so a merge to main deploys only through this workflow, and branches get no preview.
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - '.github/instructions/**'
+      - '.github/skills/**'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: >
+          prebuilt = build on GitHub, upload output (default).
+          dry-run = build on GitHub only, deploy nothing.
+          vercel-build = old path, Vercel builds the uploaded source (fallback).
+        type: choice
+        default: prebuilt
+        options:
+          - prebuilt
+          - dry-run
+          - vercel-build
+
+permissions:
+  contents: read
+
+# Never cancel a deploy that is already running; queue the next one.
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    name: Quality gate
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Build, check and deploy to production
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: production
+
+    env:
+      MODE: ${{ inputs.mode || 'prebuilt' }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      # ---- per-project settings ----
+      # Allowed range for the number of prerendered HTML files. Outside it means pages dropped
+      # out of the build or the build exploded.
+      MIN_PRERENDERED: '4'
+      MAX_PRERENDERED: '50'
+      # GitHub environment secrets whose names match these patterns (space separated, * allowed)
+      # are exported to the build. Use this only for build-time values that are Sensitive in
+      # Vercel (vercel pull cannot read those). Everything else comes from vercel pull.
+      BUILD_SECRET_PATTERNS: 'PUBLIC_*'
+      # Must be present and non-empty at build time, or the deploy stops. PUBLIC_CLARITY_ID is
+      # compiled into the prerendered pages; without it the live site ships with no analytics.
+      REQUIRED_BUILD_VARS: 'PUBLIC_CLARITY_ID'
+      # Extended regexes that must never match the public (static) output.
+      OUTPUT_FORBIDDEN: '\[SENSITIVE\] -----BEGIN[^-]*PRIVATE'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Check deploy credentials
+        shell: bash
+        run: |
+          missing=0
+          for name in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::$name is not set. Add it under Settings > Secrets and variables > Actions."
+              missing=1
+            fi
+          done
+          [ "$missing" = 0 ] || exit 1
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      # ---------------------------------------------------------------- vercel-build
+      # Old path. Vercel builds the uploaded source and can read its Sensitive variables.
+      - name: Build and deploy production on Vercel
+        id: remote
+        if: env.MODE == 'vercel-build'
+        shell: bash
+        run: |
+          deployment_url="$(vercel deploy --prod --yes --token "$VERCEL_TOKEN")"
+          echo "url=$deployment_url" >> "$GITHUB_OUTPUT"
+
+      # -------------------------------------------------------------------- prebuilt
+      # Downloads project settings and production env vars. Sensitive variables cannot be
+      # pulled; Vercel writes the literal text [SENSITIVE] for them, which the next step removes.
+      - name: Pull Vercel project settings
+        if: env.MODE != 'vercel-build'
+        run: vercel pull --yes --environment=production --token "$VERCEL_TOKEN"
+
+      - name: Drop placeholders for Sensitive variables
+        if: env.MODE != 'vercel-build'
+        shell: bash
+        run: |
+          find .vercel -maxdepth 2 -name '.env*' -type f -exec sed -i '/\[SENSITIVE\]/d' {} +
+          echo "Variables pulled from Vercel (names only):"
+          find .vercel -maxdepth 2 -name '.env*' -type f -exec sed -E 's/=.*//' {} + | sort
+
+      # Exports the GitHub environment secrets named by BUILD_SECRET_PATTERNS. Only matching
+      # names are exported, and GitHub masks all of them in the logs.
+      - name: Load build-time secrets
+        if: env.MODE != 'vercel-build'
+        shell: bash
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r name; do
+            for pattern in $BUILD_SECRET_PATTERNS; do
+              # shellcheck disable=SC2254
+              case "$name" in
+                $pattern)
+                  value="$(jq -r --arg k "$name" '.[$k]' <<< "$ALL_SECRETS")"
+                  [ -z "$value" ] && break
+                  delim="ghadelim_$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n')"
+                  { echo "${name}<<${delim}"; echo "$value"; echo "$delim"; } >> "$GITHUB_ENV"
+                  echo "  exported $name"
+                  count=$((count + 1))
+                  break
+                  ;;
+              esac
+            done
+          done < <(jq -r 'keys[]' <<< "$ALL_SECRETS")
+          echo "Exported $count build-time secrets."
+
+      # A required variable may come from the runner env (GitHub secret) or from the file
+      # vercel pull wrote. Never prints a value.
+      - name: Check build-time variables
+        if: env.MODE != 'vercel-build'
+        shell: bash
+        run: |
+          missing=0
+          pulled=".vercel/.env.production.local"
+          for name in $REQUIRED_BUILD_VARS; do
+            if [ -n "${!name:-}" ]; then
+              echo "ok  $name (GitHub secret)"
+            elif [ -f "$pulled" ] && grep -Eq "^${name}=\"?[^\"]+" "$pulled"; then
+              echo "ok  $name (Vercel)"
+            else
+              echo "::error::$name is empty or missing at build time. Set it in Vercel (not Sensitive), or add it as a secret under Settings > Environments > production."
+              missing=1
+            fi
+          done
+          [ "$missing" = 0 ] || exit 1
+
+      - name: Install dependencies
+        if: env.MODE != 'vercel-build'
+        run: npm ci
+
+      - name: Build with Vercel CLI
+        if: env.MODE != 'vercel-build'
+        run: vercel build --prod --token "$VERCEL_TOKEN"
+
+      # ------------------------------------------------------------------------ gate
+      # Runs against the build just made. A failure stops the run, so a bad build never
+      # reaches Vercel. The live site is not fetched.
+      - name: Verify every sitemap URL against the build
+        if: env.MODE != 'vercel-build'
+        run: node scripts/ci/verify-build.mjs .vercel/output
+
+      - name: Scan the public output for forbidden text
+        if: env.MODE != 'vercel-build'
+        shell: bash
+        run: |
+          fail=0
+          for pattern in $OUTPUT_FORBIDDEN; do
+            hits="$(grep -rIlE -e "$pattern" .vercel/output/static 2>/dev/null | head -5 || true)"
+            if [ -n "$hits" ]; then
+              echo "::error::Public output matches the forbidden pattern '$pattern' in:"
+              echo "$hits"
+              fail=1
+            fi
+          done
+          echo "Files in .vercel/output: $(find .vercel/output -type f | wc -l)"
+          exit $fail
+
+      - name: Deploy prebuilt output to production
+        id: prebuilt
+        if: env.MODE == 'prebuilt'
+        shell: bash
+        run: |
+          deployment_url="$(vercel deploy --prebuilt --prod --token "$VERCEL_TOKEN")"
+          echo "url=$deployment_url" >> "$GITHUB_OUTPUT"
+
+      - name: Add deployment URL to workflow summary
+        shell: bash
+        env:
+          URL: ${{ steps.prebuilt.outputs.url || steps.remote.outputs.url }}
+        run: |
+          echo "## Vercel production (${MODE})" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$URL" ]; then
+            echo "$URL" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Build only, nothing deployed." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  # Every production deploy becomes a GitHub release tagged by date: v2026.12.06, then
+  # v2026.12.06.2 for a second deploy that day. Notes list the PRs merged since the last one.
+  release:
+    name: Tag release
+    needs: deploy
+    if: needs.deploy.result == 'success' && (inputs.mode || 'prebuilt') != 'dry-run'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Create release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          existing="$(gh api "repos/$GH_REPO/tags?per_page=100" --jq ".[] | select(.commit.sha == \"$GITHUB_SHA\") | .name" | head -n 1)"
+          if [ -n "$existing" ]; then
+            echo "Commit already released as $existing." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          base="v$(date -u +%Y.%m.%d)"
+          tag="$base"
+          n=1
+          while gh api "repos/$GH_REPO/git/ref/tags/$tag" --silent 2>/dev/null; do
+            n=$((n + 1))
+            tag="$base.$n"
+          done
+          notes="Deployed to production by [run $GITHUB_RUN_ID]($GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID)."
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes --notes "$notes" --latest
+          echo "Released [$tag]($GITHUB_SERVER_URL/$GH_REPO/releases/tag/$tag)." >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,49 @@
+name: CI
+
+# Build check for every pull request into main, and the quality gate that
+# vercel-production.yml runs before deploying. Runs on GitHub Actions only; nothing is
+# deployed and Vercel is not involved, so a PR costs no Vercel build minutes.
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Node 22 matches the Vercel function runtime the adapter emits (nodejs22.x).
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Same `astro build` Vercel would run. No secrets: runtime values (SMTP) are read only
+      # when /api/contact runs, and PUBLIC_CLARITY_ID is optional (the tag is skipped if unset).
+      - name: Build
+        run: npm run build
+
+      - name: Verify every sitemap URL against the build
+        run: node scripts/ci/verify-build.mjs .vercel/output
+        env:
+          MIN_PRERENDERED: '4'
+          MAX_PRERENDERED: '50'

@@ -16,7 +16,7 @@ const BLOCKED_DOMAINS = new Set([
 ]);
 
 const BLOCKED_EMAILS = new Set(csv(import.meta.env.BLOCKED_EMAILS));
-const ALLOWED_SUBJECTS = new Set(['AI Architecture Advisory', 'Technical Collaboration', 'Speaking Opportunity', 'General Inquiry']);
+const ALLOWED_SUBJECTS = new Set(['Learn How It Works', 'AI Architecture Advisory', 'Technical Collaboration', 'Speaking Opportunity', 'General Inquiry']);
 const SPAM_PATTERNS = [/\bcasino\b/i, /\bcrypto\b/i, /\bforex\b/i, /\bloan\b/i, /\bviagra\b/i, /\bbacklinks?\b/i, /\bseo\s+services?\b/i, /\bwhatsapp\s+marketing\b/i];
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 

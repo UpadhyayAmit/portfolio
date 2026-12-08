@@ -6,6 +6,8 @@ import Footer from '../components/Footer.astro';
 import Button from '../components/Button.astro';
 import SystemMap from '../components/SystemMap.astro';
 import { projects } from '../data/projects';
+import { recipes } from '../data/recipes';
+import RecipeCard from '../components/RecipeCard.astro';
 
 export const prerender = true;
 
@@ -65,6 +67,59 @@ const recipe = [
     body: 'Finish with something you can do yourself: practise, test, build. A recipe is only good if someone else can cook it.',
     example: 'aiwisdom.dev ends each topic with practice and a template; its mock exams explain every answer.',
     href: '/projects#aiwisdom',
+  },
+];
+
+const signature = recipes.find((r) => r.slug === 'rsi')!;
+
+const audiences = [
+  {
+    who: 'Engineers moving into AI',
+    need: 'You know how to ship software. You want to know how RAG, agents and evals behave in production.',
+    path: 'Start with the aiwisdom.dev roadmap',
+    href: 'https://www.aiwisdom.dev/start-here',
+  },
+  {
+    who: 'Certification candidates',
+    need: 'You are preparing for an AI exam and want practice that explains why an answer is right.',
+    path: 'Take a free mock exam',
+    href: 'https://www.aiwisdom.dev/playground/mock-exams',
+  },
+  {
+    who: 'Teams building on Azure, .NET and AI',
+    need: 'You need someone who has shipped it to look at your design, your trade-offs, or your RAG pipeline.',
+    path: 'Ask for advice',
+    href: '/contact',
+  },
+];
+
+const ladder = [
+  {
+    step: 'Learn free',
+    body: 'Five browser tools and 175+ articles. No sign-up needed to start.',
+    links: [
+      { label: 'Recipes', href: '/recipes' },
+      { label: 'aiwisdom.dev', href: 'https://www.aiwisdom.dev' },
+      { label: 'PyAnimate', href: 'https://pyanimate.com' },
+    ],
+  },
+  {
+    step: 'Follow along',
+    body: 'New recipes, articles and certification updates as they ship.',
+    links: [
+      { label: 'YouTube', href: 'https://www.youtube.com/@AIWisdomDev' },
+      { label: 'Discord', href: 'https://discord.gg/g4rG7Z3aG' },
+      { label: 'X', href: 'https://x.com/aiwisdomdev' },
+      { label: 'RSS', href: 'https://www.aiwisdom.dev/rss.xml' },
+    ],
+  },
+  {
+    step: 'Ask me',
+    body: 'Stuck on the maths or the mechanism? Or a team that wants a second pair of eyes? Write to me.',
+    links: [
+      { label: 'Ask a question', href: '/contact' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/amitupadhyay-ai/' },
+    ],
   },
 ];
 
@@ -193,8 +248,8 @@ const iconSkills = [
 
       <!-- CTAs -->
       <div class="mt-10 flex flex-wrap items-center justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.55s;">
-        <Button href="/projects" variant="primary" size="lg">
-          See what each one explains
+        <Button href="#signature-recipe" variant="primary" size="lg">
+          Taste a recipe
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
         </Button>
         <Button href="https://aiwisdom.dev" variant="secondary" size="lg" external>
@@ -202,6 +257,11 @@ const iconSkills = [
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
         </Button>
       </div>
+
+      <!-- Credibility line -->
+      <p class="mt-10 text-xs uppercase tracking-widest text-muted animate-fade-in-up" style="animation-delay: 0.6s;">
+        Engineered at <span class="text-secondary">S&amp;P Global</span> · <span class="text-secondary">IGT Solutions</span> · <span class="text-secondary">Bechtel</span> · <span class="text-secondary">National Air Cargo</span>
+      </p>
 
 
     </div>
@@ -249,6 +309,24 @@ const iconSkills = [
 
 
   <!-- ============================================================ -->
+  <!-- WHO IT'S FOR                                                 -->
+  <!-- ============================================================ -->
+  <section class="pt-16 pb-8">
+    <div class="max-w-container mx-auto px-6">
+      <p class="text-xs font-medium text-accent uppercase tracking-widest mb-6 reveal">Who this is for</p>
+      <div class="grid md:grid-cols-3 gap-4">
+        {audiences.map((a, i) => (
+          <a href={a.href} target={a.href.startsWith('http') ? '_blank' : undefined} rel={a.href.startsWith('http') ? 'noopener noreferrer' : undefined} class={`principle-card group hover:border-accent/50 transition-colors reveal reveal-delay-${i + 1}`}>
+            <h3 class="text-base font-semibold text-primary">{a.who}</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed flex-1">{a.need}</p>
+            <p class="mt-4 text-sm font-medium text-accent group-hover:underline underline-offset-4">{a.path} →</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
   <!-- THE RECIPE                                                   -->
   <!-- ============================================================ -->
   <section id="recipe" class="py-24 md:py-28 relative scroll-mt-24">
@@ -274,6 +352,26 @@ const iconSkills = [
           </li>
         ))}
       </ol>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-container mx-auto"></div>
+
+  <!-- ============================================================ -->
+  <!-- SIGNATURE RECIPE                                             -->
+  <!-- ============================================================ -->
+  <section id="signature-recipe" class="py-20 md:py-24 scroll-mt-24">
+    <div class="max-w-container mx-auto px-6">
+      <div class="reveal mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Taste one</p>
+          <h2 class="text-h2 text-primary">A recipe, start to finish</h2>
+        </div>
+        <a href="/recipes" class="inline-flex items-center gap-2 text-sm text-secondary hover:text-accent transition-colors">All {recipes.length} recipes →</a>
+      </div>
+      <div class="reveal">
+        <RecipeCard recipe={signature} interactive />
+      </div>
     </div>
   </section>
 
@@ -490,28 +588,28 @@ const iconSkills = [
   <div class="section-divider max-w-container mx-auto"></div>
 
   <!-- ============================================================ -->
-  <!-- WRITING CTA                                                  -->
+  <!-- OFFER LADDER                                                 -->
   <!-- ============================================================ -->
-  <section class="py-24 md:py-32">
+  <section class="py-24 md:py-28">
     <div class="max-w-container mx-auto px-6">
-      <div class="relative overflow-hidden rounded-3xl border border-border/50 p-10 md:p-16 reveal">
-        <div class="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl"></div>
-
+      <div class="relative overflow-hidden rounded-3xl border border-border/50 p-8 md:p-14 reveal">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative">
-          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Blog</p>
-          <h2 class="text-h2 text-primary font-heading">
-            Writing on <span class="text-accent">AI Engineering</span>
-          </h2>
-          <p class="mt-4 text-body-lg text-muted max-w-xl">
-            Essays and guides that explain how AI systems work in production,
-            written the same way: mechanism first, then the recipe.
-          </p>
-          <div class="mt-8">
-            <Button href="https://aiwisdom.dev" variant="primary" external>
-              Read on AIWISDOM.dev
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
-            </Button>
+          <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3">Next step</p>
+          <h2 class="text-h2 text-primary font-heading">Want the maths or the recipe? <span class="text-accent">Pick a door.</span></h2>
+          <div class="mt-10 grid md:grid-cols-3 gap-5">
+            {ladder.map((d, i) => (
+              <div class="principle-card">
+                <span class="font-mono text-xs text-accent/80">0{i + 1}</span>
+                <h3 class="mt-2 text-lg font-semibold text-primary">{d.step}</h3>
+                <p class="mt-2 text-sm text-muted leading-relaxed flex-1">{d.body}</p>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  {d.links.map((l) => (
+                    <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined} class="map-link">{l.label}</a>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

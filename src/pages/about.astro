@@ -10,6 +10,13 @@ export const prerender = true;
 const title = 'About Amit Upadhyay | Engineer | Azure, .NET & AI';
 const description = 'Amit Upadhyay: Dubai-based engineer, 14+ years on Azure, .NET and AI. Fixes real problems with code, then shows developers how it works.';
 
+const specializations = [
+  { title: 'AI-powered systems', items: ['RAG architecture', 'AI agents', 'Vector search', 'Prompt engineering'] },
+  { title: 'Azure architectures', items: ['Azure OpenAI', 'Cognitive Services', 'AI Foundry', 'Azure Functions'] },
+  { title: '.NET / C# backend', items: ['ASP.NET Core', 'Production APIs', 'Microservices', 'Domain-driven design'] },
+  { title: 'Cloud-native design', items: ['Serverless', 'DevOps', 'Docker', 'CI/CD pipelines'] },
+];
+
 const principles = [
   { title: 'I build for production', body: 'Systems with real users, real traffic and real constraints.' },
   { title: 'I find the mechanism', body: 'I do not stop at "it works". I find out why.' },
@@ -62,11 +69,15 @@ const timeline = [
             <p class="text-sm text-accent font-medium mt-1">Engineer · Azure, .NET & AI</p>
           </div>
         </div>
-        <p class="text-body-lg text-secondary leading-relaxed">
-          By day I build AI and cloud systems that run in production.
-          <span class="text-primary font-medium">The rest of the time I turn what I learn into recipes</span>:
-          free tools that show developers how things really work.
-        </p>
+        <div class="space-y-5">
+          <p class="text-body-lg text-secondary leading-relaxed">
+            I build production AI systems with Azure, .NET and cloud-native patterns. Not demos, not prototypes:
+            <span class="text-primary font-medium">systems that run in real environments with real constraints.</span>
+          </p>
+          <p class="text-body-lg text-secondary leading-relaxed">
+            Then I turn what I learn into recipes. aiwisdom.dev, PyAnimate, How Things Work, BazaarPulse and SutraFlow each make one kind of system visible: the mechanism, the maths, step by step.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -84,6 +95,23 @@ const timeline = [
             <span class="font-mono text-xs text-accent/80">0{i + 1}</span>
             <h3 class="mt-2 text-lg font-semibold text-primary">{item.title}</h3>
             <p class="mt-2 text-body text-muted">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Specializations -->
+  <section class="py-12 md:py-16">
+    <div class="max-w-container mx-auto px-6">
+      <p class="text-xs font-medium text-accent uppercase tracking-widest mb-6 reveal">What I work with</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {specializations.map((spec, i) => (
+          <div class={`principle-card reveal reveal-delay-${i + 1}`}>
+            <h3 class="text-base font-semibold text-primary">{spec.title}</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              {spec.items.map((item) => <span class="capability-tag">{item}</span>)}
+            </div>
           </div>
         ))}
       </div>

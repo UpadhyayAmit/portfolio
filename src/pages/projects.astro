@@ -25,10 +25,10 @@ const description = 'Five tools by Amit Upadhyay that show developers how things
       <div class="max-w-3xl">
         <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3 animate-fade-in">Projects</p>
         <h1 class="text-h1-mobile md:text-h1 text-primary animate-fade-in-up">
-          Five tools. <span class="text-accent">One idea each.</span>
+          Five tools. <span class="text-accent">What each one explains.</span>
         </h1>
         <p class="mt-6 text-body-lg text-secondary animate-fade-in-up" style="animation-delay: 0.2s;">
-          The problem, what I built, and what it changes. Open "Under the hood" for the engineering.
+          What each tool explains, how it shows you, and where to start. Open "Under the hood" for the engineering: constraints, design and what I traded away.
         </p>
       </div>
     </div>
@@ -78,7 +78,20 @@ const description = 'Five tools by Amit Upadhyay that show developers how things
             ) : (
               <h2 class="text-h2 text-primary">{project.title}</h2>
             )}
-            <p class="mt-2 text-body-lg text-secondary">{project.outcome}</p>
+            <p class="mt-2 text-body-lg text-accent">{project.outcome}</p>
+
+            <div class="mt-6 grid md:grid-cols-2 gap-x-10 gap-y-6">
+              <div>
+                <p class="cs-label">Explains</p>
+                <p class="text-body text-secondary leading-relaxed">{project.explains}</p>
+              </div>
+              <div>
+                <p class="cs-label">How it shows you</p>
+                <ul class="space-y-1.5 text-sm text-secondary leading-relaxed list-disc pl-4 marker:text-accent/60">
+                  {project.method.map((m) => <li>{m}</li>)}
+                </ul>
+              </div>
+            </div>
 
             <div class="mt-8">
               <Flow steps={[
@@ -94,10 +107,8 @@ const description = 'Five tools by Amit Upadhyay that show developers how things
               <summary class="cursor-pointer select-none font-heading text-sm font-semibold text-primary/80 uppercase tracking-widest hover:text-accent">Under the hood</summary>
               <div class="mt-6 grid md:grid-cols-2 gap-x-10 gap-y-7">
                 <div>
-                  <p class="cs-label">How it shows you</p>
-                  <ul class="space-y-1.5 text-sm text-secondary leading-relaxed list-disc pl-4 marker:text-accent/60">
-                    {project.method.map((m) => <li>{m}</li>)}
-                  </ul>
+                  <p class="cs-label">Problem</p>
+                  <p class="text-sm text-muted leading-relaxed">{project.problem}</p>
                 </div>
                 <div>
                   <p class="cs-label">Constraints</p>

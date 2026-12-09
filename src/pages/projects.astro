@@ -4,6 +4,7 @@ import Layout from '../components/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { projects } from '../data/projects';
+import Diagram from '../components/Diagram.astro';
 
 export const prerender = true;
 
@@ -88,6 +89,8 @@ const description = 'Five tools by Amit Upadhyay that show developers how things
               </ul>
               <a href={project.tryIt.href} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline underline-offset-4 relative z-20">{project.tryIt.label} ↗</a>
             </div>
+
+            <Diagram name={project.slug} class="mt-6" />
 
             <p class="mt-10 font-heading text-sm font-semibold text-primary/80 uppercase tracking-widest">Under the hood</p>
             <div class="mt-5 grid md:grid-cols-2 gap-x-10 gap-y-7">

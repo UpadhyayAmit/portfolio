@@ -11,11 +11,14 @@ export type Recipe = {
   formula: string;
   tasteTest: string; // a worked example with real numbers
   cookIt: { label: string; href: string };
+  /** Optional Mermaid diagram name in /diagrams. */
+  diagram?: string;
 };
 
 export const recipes: Recipe[] = [
   {
     slug: 'rsi',
+    diagram: 'rsi',
     title: 'RSI from 15 closing prices',
     dish: 'Why a stock reads "overbought" at 70',
     product: 'BazaarPulse',

@@ -1,5 +1,6 @@
 ---
 import type { Recipe } from '../data/recipes';
+import Diagram from './Diagram.astro';
 
 interface Props {
   recipe: Recipe;
@@ -42,6 +43,8 @@ const { recipe, interactive = false } = Astro.props;
       <p class="text-sm text-primary/90 leading-relaxed">{recipe.tasteTest}</p>
     </div>
   </div>
+
+  {recipe.diagram && <Diagram name={recipe.diagram} label="The maths, as a flow" class="mt-6" />}
 
   {interactive && (
     <div class="mt-6 rounded-xl border border-border/70 bg-background/60 p-4 md:p-5" data-rsi-calc>

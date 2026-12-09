@@ -1,0 +1,12 @@
+flowchart LR
+  K["Knowledge base<br/>18 domains"] --> R["Guided roadmap"]
+  K --> V["Visual tools<br/>RAG Visualiser, Prompt Lab"]
+  K --> M["Mock exams<br/>45+ exams"]
+  M --> X["An explanation page<br/>for every answer"]
+  K --> API["MCP server, OpenAPI,<br/>llms.txt"]
+  R --> U["Engineers learn<br/>how AI systems work"]
+  V --> U
+  X --> U
+  API --> AG["AI agents query<br/>the same content"]
+  classDef done fill:#1c1c3a,stroke:#818cf8,color:#fafafa
+  class U,AG done

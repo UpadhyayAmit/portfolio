@@ -1,0 +1,30 @@
+{
+  "aiwisdom": {
+    "width": 991,
+    "height": 376
+  },
+  "bazaarpulse": {
+    "width": 1254,
+    "height": 379
+  },
+  "howthingswork": {
+    "width": 934,
+    "height": 170
+  },
+  "pyanimate": {
+    "width": 1223,
+    "height": 192
+  },
+  "recipe": {
+    "width": 1221,
+    "height": 89
+  },
+  "rsi": {
+    "width": 1368,
+    "height": 192
+  },
+  "sutraflow": {
+    "width": 1129,
+    "height": 89
+  }
+}

@@ -1,0 +1,10 @@
+flowchart LR
+  C["Your Python<br/>(Monaco editor)"] --> W["Pyodide: CPython<br/>compiled to WebAssembly"]
+  W --> T["Execution trace<br/>lines, variables, calls"]
+  T --> A["Line-by-line animation"]
+  T --> B["Big O chart"]
+  A --> U["You watch the<br/>algorithm run"]
+  B --> U
+  S["No server: code never<br/>leaves your browser"] -.- W
+  classDef done fill:#1c1c3a,stroke:#818cf8,color:#fafafa
+  class U done

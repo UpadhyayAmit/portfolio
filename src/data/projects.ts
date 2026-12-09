@@ -17,6 +17,10 @@ export type Project = {
   method: string[];
   /** Best single page to start from. */
   tryIt: { label: string; href: string };
+  /** One-line outcome for the reader, shown first. */
+  outcome: string;
+  /** Problem → approach → impact, a few words each, drawn as a flow diagram. */
+  flow: { problem: string; approach: string; impact: string };
   problem: string;
   constraints: string[];
   design: string[];
@@ -45,6 +49,12 @@ export const projects: Project[] = [
       'Mock exams where every answer has its own explanation page, not just a score',
     ],
     tryIt: { label: 'Open the RAG Visualiser', href: 'https://www.aiwisdom.dev/playground/rag-visualiser' },
+    outcome: 'Learn how production AI works, and prepare for the exam.',
+    flow: {
+      problem: 'AI know-how scattered across vendor docs and paid question banks',
+      approach: 'One free system: guided roadmap, visual tools, mock exams with every answer explained',
+      impact: 'Engineers learn AI systems and prepare for certifications in one place',
+    },
     problem:
       'Engineers preparing for AI roles and certifications have to stitch together vendor docs, blog posts and paid question banks, none of which explain production trade-offs.',
     constraints: [
@@ -81,6 +91,12 @@ export const projects: Project[] = [
       'Beginner → Advanced labels, so learners know where to start',
     ],
     tryIt: { label: 'Read how RSI is calculated', href: 'https://bazaarpulse.app/learn/rsi' },
+    outcome: 'See the maths behind every stock indicator.',
+    flow: {
+      problem: 'Indicators used as black boxes',
+      approach: '10 indicators coded from their formulas, each explained next to the chart',
+      impact: 'Traders read a signal and know where the number came from',
+    },
     problem:
       'Retail investors use RSI or MACD without knowing what they compute, and the live NSE data needed to practise on is served to browsers, not to a documented public API.',
     constraints: [
@@ -118,6 +134,12 @@ export const projects: Project[] = [
       'Each run ends with its Big O, so complexity is observed rather than memorised',
     ],
     tryIt: { label: 'Open the playground', href: 'https://pyanimate.com/en/playground' },
+    outcome: 'Watch an algorithm run, one line at a time.',
+    flow: {
+      problem: 'Algorithms are hard to picture from code alone',
+      approach: 'Python runs in your browser and animates every line and variable',
+      impact: 'Learners see Big O happen instead of memorising it',
+    },
     problem:
       'Learners need to see algorithms execute line by line, but running arbitrary user Python on a server is a security and cost problem.',
     constraints: [
@@ -154,6 +176,12 @@ export const projects: Project[] = [
       'Live code editors next to the explanation',
     ],
     tryIt: { label: 'Explore the knowledge map', href: 'https://www.howthingswork.live' },
+    outcome: 'See what React, the CLR and ASP.NET Core do at runtime.',
+    flow: {
+      problem: 'Framework internals are hidden behind prose',
+      approach: 'Interactive diagrams you step through, beside live code',
+      impact: 'Developers understand what really runs when their code runs',
+    },
     problem:
       'Internals such as React Fiber, Azure Functions and .NET garbage collection are hard to grasp from prose alone.',
     constraints: [
@@ -187,6 +215,12 @@ export const projects: Project[] = [
       'Watch → guided practice → mental math, across a 5-level learning path',
     ],
     tryIt: { label: 'See 97 × 96 in three steps', href: 'https://www.sutraflow.app/solve/multiply-numbers-near-100' },
+    outcome: 'Do mental maths faster, and know why it works.',
+    flow: {
+      problem: 'Mental-math shortcuts taught as tricks',
+      approach: 'Each of the 16 sutras played step by step, with the algebra behind it',
+      impact: '97 × 96 in 3 steps instead of 12, and the reason it works',
+    },
     problem: 'Mental-math techniques are taught as tricks without showing why they work.',
     constraints: [
       'Generated problems must always be mathematically valid',

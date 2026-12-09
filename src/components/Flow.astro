@@ -1,0 +1,27 @@
+---
+// A small static flow diagram (e.g. problem → approach → impact).
+// Plain HTML + inline SVG arrows: no diagram library ships to the browser.
+interface Props {
+  steps: { label: string; text: string }[];
+  compact?: boolean;
+}
+const { steps, compact = false } = Astro.props;
+---
+
+<ol class={`flow ${compact ? 'flow-compact' : ''}`} aria-label="Flow diagram">
+  {steps.map((s, i) => (
+    <>
+      <li class="flow-node" style={`--i:${i}`}>
+        <span class="flow-label">{s.label}</span>
+        <span class="flow-text">{s.text}</span>
+      </li>
+      {i < steps.length - 1 && (
+        <li class="flow-arrow" aria-hidden="true" style={`--i:${i}`}>
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path class="flow-path" pathLength="1" d="M2 8h34M30 3l6 5-6 5" />
+          </svg>
+        </li>
+      )}
+    </>
+  ))}
+</ol>

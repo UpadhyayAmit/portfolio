@@ -4,10 +4,11 @@ import Layout from '../components/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { projects } from '../data/projects';
+import Flow from '../components/Flow.astro';
 
 export const prerender = true;
 
-const title = 'Projects | What Each Tool Explains, and How It Is Built | Amit Upadhyay';
+const title = 'Projects | Five Tools, One Idea Each | Amit Upadhyay';
 const description = 'Five tools by Amit Upadhyay that show developers how things work (AI systems, algorithms, runtimes, market indicators, mental maths) and the engineering behind each one.';
 
 ---
@@ -24,10 +25,10 @@ const description = 'Five tools by Amit Upadhyay that show developers how things
       <div class="max-w-3xl">
         <p class="text-xs font-medium text-accent uppercase tracking-widest mb-3 animate-fade-in">Projects</p>
         <h1 class="text-h1-mobile md:text-h1 text-primary animate-fade-in-up">
-          What each one <span class="text-accent">explains</span>
+          Five tools. <span class="text-accent">One idea each.</span>
         </h1>
         <p class="mt-6 text-body-lg text-secondary animate-fade-in-up" style="animation-delay: 0.2s;">
-          Each tool makes one kind of system visible: what it explains, how it shows you, and where to start. Below that, the engineering: the problem, the constraints, and what I traded away.
+          The problem, what I built, and what it changes. Open "Under the hood" for the engineering.
         </p>
       </div>
     </div>
@@ -77,41 +78,47 @@ const description = 'Five tools by Amit Upadhyay that show developers how things
             ) : (
               <h2 class="text-h2 text-primary">{project.title}</h2>
             )}
-            <p class="mt-2 text-body-lg text-secondary">{project.tagline}</p>
+            <p class="mt-2 text-body-lg text-secondary">{project.outcome}</p>
 
-            <div class="mt-8 rounded-xl border border-accent/25 bg-accent/[0.04] p-6">
-              <p class="cs-label">Explains</p>
-              <p class="text-body-lg text-primary leading-relaxed">{project.explains}</p>
-              <p class="cs-label mt-5">How it shows you</p>
-              <ul class="space-y-1.5 text-sm text-secondary leading-relaxed list-disc pl-4 marker:text-accent/60">
-                {project.method.map((m) => <li>{m}</li>)}
-              </ul>
-              <a href={project.tryIt.href} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline underline-offset-4 relative z-20">{project.tryIt.label} ↗</a>
+            <div class="mt-8">
+              <Flow steps={[
+                { label: 'Problem', text: project.flow.problem },
+                { label: 'Approach', text: project.flow.approach },
+                { label: 'Impact', text: project.flow.impact },
+              ]} />
             </div>
 
-            <p class="mt-10 font-heading text-sm font-semibold text-primary/80 uppercase tracking-widest">Under the hood</p>
-            <div class="mt-5 grid md:grid-cols-2 gap-x-10 gap-y-7">
-              <div>
-                <p class="cs-label">Problem</p>
-                <p class="text-body text-muted leading-relaxed">{project.problem}</p>
+            <a href={project.tryIt.href} target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline underline-offset-4">{project.tryIt.label} ↗</a>
+
+            <details class="cs-details mt-8 group/d">
+              <summary class="cursor-pointer select-none font-heading text-sm font-semibold text-primary/80 uppercase tracking-widest hover:text-accent">Under the hood</summary>
+              <div class="mt-6 grid md:grid-cols-2 gap-x-10 gap-y-7">
+                <div>
+                  <p class="cs-label">How it shows you</p>
+                  <ul class="space-y-1.5 text-sm text-secondary leading-relaxed list-disc pl-4 marker:text-accent/60">
+                    {project.method.map((m) => <li>{m}</li>)}
+                  </ul>
+                </div>
+                <div>
+                  <p class="cs-label">Constraints</p>
+                  <ul class="space-y-1.5 text-sm text-muted leading-relaxed list-disc pl-4 marker:text-accent/60">
+                    {project.constraints.map((c) => <li>{c}</li>)}
+                  </ul>
+                </div>
+                <div>
+                  <p class="cs-label">Design</p>
+                  <ul class="space-y-1.5 text-sm text-secondary leading-relaxed list-disc pl-4 marker:text-accent/60">
+                    {project.design.map((d) => <li>{d}</li>)}
+                  </ul>
+                </div>
+                <div>
+                  <p class="cs-label">Trade-off</p>
+                  <p class="text-sm text-secondary leading-relaxed">{project.tradeoff}</p>
+                  <p class="cs-label mt-5">Lesson</p>
+                  <p class="text-sm text-secondary leading-relaxed">{project.lesson}</p>
+                </div>
               </div>
-              <div>
-                <p class="cs-label">Constraints</p>
-                <ul class="space-y-1.5 text-sm text-muted leading-relaxed list-disc pl-4 marker:text-accent/60">
-                  {project.constraints.map((c) => <li>{c}</li>)}
-                </ul>
-              </div>
-              <div>
-                <p class="cs-label">Design</p>
-                <ul class="space-y-1.5 text-sm text-secondary leading-relaxed list-disc pl-4 marker:text-accent/60">
-                  {project.design.map((d) => <li>{d}</li>)}
-                </ul>
-              </div>
-              <div>
-                <p class="cs-label">Trade-off</p>
-                <p class="text-sm text-secondary leading-relaxed">{project.tradeoff}</p>
-              </div>
-            </div>
+            </details>
 
             <div class="mt-6 flex flex-wrap gap-3 relative z-20">
               {project.live && (
@@ -133,9 +140,6 @@ const description = 'Five tools by Amit Upadhyay that show developers how things
                   <span class="pill text-xs">{tech}</span>
                 ))}
               </div>
-              <p class="text-sm text-muted">
-                <span class="text-accent font-medium">Lesson:</span> {project.lesson}
-              </p>
             </div>
           </div>
         </article>
@@ -147,21 +151,5 @@ const description = 'Five tools by Amit Upadhyay that show developers how things
 </Layout>
 
 <script>
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-  );
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-  document.querySelectorAll<HTMLElement>('.glow-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
+  import '../scripts/motion';
 </script>

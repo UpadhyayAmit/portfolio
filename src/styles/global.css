@@ -658,3 +658,60 @@
     @apply mt-1 block w-28 rounded-lg border border-border bg-background px-3 py-1.5 text-sm text-primary focus:outline-none focus:border-accent;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Flow diagrams (problem → approach → impact)                        */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .flow {
+    @apply flex flex-col md:flex-row md:items-stretch gap-2 md:gap-0 list-none p-0 m-0;
+  }
+  .flow-node {
+    @apply flex-1 rounded-xl border border-border/70 bg-background/60 px-4 py-3.5;
+  }
+  .flow-node:last-of-type {
+    @apply border-accent/40 bg-accent/[0.06];
+  }
+  .flow-label {
+    @apply block font-mono text-[10px] uppercase tracking-widest text-accent/90;
+  }
+  .flow-text {
+    @apply mt-1 block text-sm text-secondary leading-snug;
+  }
+  .flow-compact {
+    @apply md:flex-col md:gap-0;
+  }
+  .flow-compact .flow-arrow {
+    @apply md:w-auto md:h-5;
+  }
+  .flow-compact .flow-arrow svg {
+    @apply md:rotate-90;
+  }
+  .flow-arrow {
+    @apply flex items-center justify-center text-accent/70 md:w-10 h-5 md:h-auto;
+  }
+  .flow-arrow svg {
+    @apply w-8 h-4 rotate-90 md:rotate-0;
+  }
+}
+
+/* Only animate once JS has confirmed motion is welcome. */
+.motion .flow .flow-node {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: calc(var(--i) * 0.25s);
+}
+.motion .flow .flow-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.4s ease;
+  transition-delay: calc(var(--i) * 0.25s + 0.2s);
+}
+.motion .flow.visible .flow-node {
+  opacity: 1;
+  transform: none;
+}
+.motion .flow.visible .flow-path {
+  stroke-dashoffset: 0;
+}

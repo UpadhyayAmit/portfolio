@@ -1,0 +1,21 @@
+---
+// Static Mermaid diagram: source in /diagrams/<name>.mmd, rendered by `npm run diagrams`.
+// Ships as an <img>, so no Mermaid JavaScript reaches the browser.
+import { diagramAlt } from '../data/diagrams';
+import sizes from '../data/diagram-sizes.json';
+
+interface Props {
+  name: string;
+  label?: string;
+  class?: string;
+}
+const { name, label = 'How it works', class: cls = '' } = Astro.props;
+const { width, height } = (sizes as Record<string, { width: number; height: number }>)[name] ?? { width: 1000, height: 200 };
+---
+
+<figure class={`diagram ${cls}`}>
+  {label && <figcaption class="cs-label">{label}</figcaption>}
+  <div class="diagram-scroll">
+    <img src={`/diagrams/${name}.svg`} alt={diagramAlt[name] ?? ''} width={width} height={height} loading="lazy" decoding="async" />
+  </div>
+</figure>

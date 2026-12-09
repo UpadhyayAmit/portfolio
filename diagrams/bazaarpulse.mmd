@@ -1,0 +1,13 @@
+flowchart LR
+  P["NSE price history"] --> I["Indicators coded<br/>from their formulas<br/>(TypeScript)"]
+  I --> I1["Momentum<br/>RSI, MACD, Stochastic"]
+  I --> I2["Trend<br/>ADX, Ichimoku, SMA/EMA cross"]
+  I --> I3["Volatility and volume<br/>Bollinger, ATR, OBV, VWAP"]
+  I1 --> S["One aggregate signal<br/>on each stock page"]
+  I2 --> S
+  I3 --> S
+  I --> L["/learn guides<br/>formula, signals, limits"]
+  S --> U["You see the number<br/>and the maths behind it"]
+  L --> U
+  classDef done fill:#1c1c3a,stroke:#818cf8,color:#fafafa
+  class U done

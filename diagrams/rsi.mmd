@@ -1,0 +1,10 @@
+flowchart LR
+  A["15 closing prices"] --> B["14 day-to-day<br/>changes"]
+  B -- gains --> AG["Average gain<br/>Wilder, N = 14"]
+  B -- losses --> AL["Average loss<br/>Wilder, N = 14"]
+  AG --> RS["RS = avg gain<br/>÷ avg loss"]
+  AL --> RS
+  RS --> R["RSI = 100 − 100 / (1 + RS)"]
+  R --> Z["below 30: oversold<br/>above 70: overbought"]
+  classDef done fill:#1c1c3a,stroke:#818cf8,color:#fafafa
+  class R done

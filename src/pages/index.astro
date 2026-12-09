@@ -8,6 +8,7 @@ import SystemMap from '../components/SystemMap.astro';
 import { projects } from '../data/projects';
 import { recipes } from '../data/recipes';
 import RecipeCard from '../components/RecipeCard.astro';
+import Diagram from '../components/Diagram.astro';
 
 export const prerender = true;
 
@@ -348,6 +349,9 @@ const iconSkills = [
           </li>
         ))}
       </ol>
+      <div class="mt-8 reveal">
+        <Diagram name="recipe" label="The recipe, as a flow" />
+      </div>
     </div>
   </section>
 
